@@ -9,37 +9,12 @@
 - Project-level agent skills live in `.agents/skills/`.
 - When a task needs skills, prefer project skills in `.agents/skills/` first, then use other available skills only if needed.
 
-## Agent Workflow
+## Shared Standards
 
-- For non-trivial tasks, clarify the goal, affected files, and main risks before editing.
-- If a task has 3+ steps, crosses files/layers, transforms data, refactors, or involves architecture decisions, provide a short plan first.
-- Recommended plan format:
-  1. [Step] -> Verify: [check]
-  2. [Step] -> Verify: [check]
-  3. [Step] -> Verify: [check]
-- If new code evidence invalidates the plan, stop, re-plan, then continue.
-- For simple, clear single-point fixes, keep the process lightweight and make the smallest correct change.
-
-## Implementation Discipline
-
-- If requirements are ambiguous and affect product behavior, data sources, or user flow, state assumptions clearly. If multiple interpretations are equally reasonable but lead to different results, do not silently choose one.
-- If the code can answer the question, read the source of truth before asking the user.
-- Prefer the smallest, most direct solution consistent with existing patterns. Do not add unrequested features, flexibility, config, or error handling.
-- If a solution starts growing too large, stop and look for a simpler, lower-coupling approach.
-- If the requested approach is too complex, too risky, or against current project patterns, say so and suggest a simpler alternative.
-
-## Goal and Verification Loop
-
-- For non-trivial tasks, turn requirements into verifiable success criteria before editing.
-- For bug fixes, identify the reproduction path first, then verify the fix with the same path.
-- Refactors must preserve behavior unless the requirement explicitly changes behavior.
-- Before finishing, run the narrowest useful verification: a single test, typecheck, lint, relevant script, or concrete manual check.
-- If verification cannot be run, clearly state what was not verified and why.
+- Before editing code, read `~/Documents/Code/home/docs/coding-standards.md` (shared rules for planning, change scope, verification and reporting). This file wins on conflict.
 
 ## Task Execution Principles
 
-- For scoped implementation or bug reports, first inspect relevant errors, tests, logs, and nearby code before deciding whether to ask the user.
-- Keep changes tightly scoped to the request. Do not do unrelated refactors, moves, formatting, or cleanup.
 - When work crosses layers, follow the existing data flow first: page/component -> composable/utils -> content/server/scripts/config.
 - For content, images, or generated data, confirm the source files and generation flow before deciding whether outputs need updates.
 
@@ -62,21 +37,6 @@
 - Treat `published: false` as fully non-public content. It must not appear in lists, search indexes, related-page resolution, direct detail access, or prerendered public routes.
 - When cleaning up legacy frontmatter, prefer removing obsolete keys instead of preserving them for compatibility.
 
-## Diff Discipline
-
-- Every changed line must trace directly to the user request.
-- Do not clean up, rename, format, or refactor unrelated nearby code unless required for the fix.
-- Follow existing file style and project conventions, even if another style seems better.
-- Only remove unused imports, variables, functions, or helpers directly caused by this change.
-- If unrelated smells or cleanup opportunities are found, report them at the end instead of changing them.
-
-## Code Reading and Assumptions
-
-- Before editing, read the relevant files and confirm the source of truth.
-- Do not guess API shapes, field names, data structures, Nuxt/Nitro behavior, or third-party package details. Search the project first when unsure.
-- Ask the user only when the code cannot answer or when a decision changes product behavior.
-- State any assumption that affects implementation direction before acting.
-
 ## Generated File Guardrails
 
 - `public/gallery-images-map.json` and `public/project-images-map.json` are generated files. Do not edit them by hand; edit source files or scripts, then regenerate.
@@ -95,18 +55,6 @@
 - The project provides `graphify-out/` as a code relationship graph. For non-trivial tasks, reviews, refactors, or cross-file edits, use it to identify affected files, call relationships, and risk areas.
 - `graphify` is only for context discovery. Actual behavior, API shape, and edit decisions must still come from source code.
 - After non-trivial edits, optionally use graphify again to check whether nearby affected files were missed.
-
-## Response Style
-
-- Be concise and direct. Avoid unnecessary setup or repetition.
-- For implementation tasks, prioritize: changed files, core changes, verification result.
-- For review tasks, prioritize: bugs, risks, wrong assumptions, and missing verification.
-
-## Avoid Over-Engineering
-
-- Do not introduce abstractions for single-use code unless it clearly matches existing repeated patterns.
-- Do not optimize, generalize, or reserve structure for needs that do not exist yet.
-- If a solution feels too large or indirect, step back and find a simpler version.
 
 ## Project Overview
 
