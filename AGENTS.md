@@ -11,8 +11,8 @@
 
 ## Shared Standards
 
-- Before editing code, read `~/Documents/Code/home/docs/coding-standards.md` (shared rules for planning, change scope, verification and reporting). On conflict, this AGENTS.md wins.
-- Core rules that always apply, including where that file is unavailable (cloud agents, CI, other machines):
+- Shared rules come from my global agent instructions. On conflict, this AGENTS.md wins.
+- Core rules that always apply, including where those are unavailable (cloud agents, CI, other machines):
   - Every changed line must trace to the request. Do not rename, reformat or refactor unrelated code; report cleanup ideas at the end.
   - Follow existing file style and project conventions. Remove only unused code your change created.
   - Before finishing, run the narrowest useful check (one test, typecheck, lint or the relevant script). If a check cannot run, say what was not verified and why.
