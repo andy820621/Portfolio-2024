@@ -157,6 +157,7 @@ describe('sentry runtime config helpers', () => {
 
     expect(sentryBeforeSend(event, {})).toBe(event)
     expect(event).toMatchObject({
+      fingerprint: ['chunk-load'],
       tags: {
         'error.kind': 'chunk-load',
       },

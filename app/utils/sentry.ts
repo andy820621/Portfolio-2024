@@ -116,6 +116,7 @@ function enrichSentryChunkLoadError<T extends ErrorEvent>(event: T, hint?: Event
   if (typeof window !== 'undefined' && typeof location !== 'undefined')
     chunkLoadContext.route = location.pathname
 
+  event.fingerprint = ['chunk-load']
   event.tags = {
     ...event.tags,
     'error.kind': 'chunk-load',
