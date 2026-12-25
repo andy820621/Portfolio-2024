@@ -10,6 +10,7 @@ const { trackOutboundClick } = useAnalyticsOutboundClick()
 
 const activeNoteHref = ref<string | null>(null)
 const noteTriggerClass = 'text-sub/45 hover:text-primary focus-visible:text-primary -my-2 -mr-2 inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/35'
+const noteClass = 'border border-base/15 rounded-md bg-base/95 px-3 py-2 text-[0.8125rem] text-sub font-medium leading-relaxed shadow-base'
 
 function handleRelatedLinkClick(href: string) {
   try {
@@ -61,7 +62,12 @@ function getNoteTriggerLabel(title: string) {
 
         <div v-if="link.note" class="shrink-0">
           <!-- hover 只是預覽，觸控裝置靠點擊展開；展開後不再重複顯示預覽 -->
-          <MyTooltip side="top" align="start" :disabled="isNoteOpen(link.href)">
+          <MyTooltip
+            side="top"
+            align="start"
+            content-class="!border-0 !bg-transparent !p-0 !shadow-none"
+            :disabled="isNoteOpen(link.href)"
+          >
             <button
               type="button"
               :class="noteTriggerClass"
@@ -74,7 +80,8 @@ function getNoteTriggerLabel(title: string) {
             </button>
 
             <template #content>
-              <p class="max-w-[18rem] whitespace-normal text-[0.8125rem] font-medium leading-relaxed">
+              <!-- 寬度上限讓預覽不蓋到右側目錄；1024px 附近空間較小，再縮一點 -->
+              <p class="max-w-[clamp(21rem,32vw,22rem)]" :class="noteClass">
                 {{ link.note }}
               </p>
             </template>
@@ -86,7 +93,7 @@ function getNoteTriggerLabel(title: string) {
         v-if="link.note && isNoteOpen(link.href)"
         :id="getNoteId(link.href)"
       >
-        <p class="mt-1 border border-base/15 rounded-md bg-base/95 px-3 py-2 text-[0.8125rem] text-sub font-medium leading-relaxed shadow-base">
+        <p class="mt-1" :class="noteClass">
           {{ link.note }}
         </p>
       </div>
