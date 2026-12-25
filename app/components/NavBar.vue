@@ -79,29 +79,29 @@ function trackNavbarInstagramClick() {
           <Icon name="i-mdi-monitor-dashboard" class="md:hidden" aria-hidden="true" />
         </NuxtLink>
 
-        <NuxtLink :to="localePath('/gallery')" title="Gallery" aria-label="Gallery" inline-flex>
-          <MyTooltip text="Gallery">
+        <MyTooltip text="Gallery">
+          <NuxtLink :to="localePath('/gallery')" aria-label="Gallery" inline-flex>
             <Icon name="i-ri-camera-3-line" />
-          </MyTooltip>
-        </NuxtLink>
+          </NuxtLink>
+        </MyTooltip>
 
         <!-- <NuxtLink :to="localePath('/labs')" title="Labs" aria-label="Labs">
           <Icon name="i-ri-screenshot-line" class="md:hidden" />
         </NuxtLink>  -->
 
         <!-- Social Media -->
-        <NuxtLink href="https://www.instagram.com/andy820621" target="_blank" title="Instagram" class="lt-md:hidden" aria-label="Instagram 個人頁面" rel="noopener noreferrer" md:inline-flex @click="trackNavbarInstagramClick">
-          <MyTooltip text="Instagram">
+        <MyTooltip text="Instagram">
+          <NuxtLink href="https://www.instagram.com/andy820621" target="_blank" class="lt-md:hidden" aria-label="Instagram 個人頁面" rel="noopener noreferrer" md:inline-flex @click="trackNavbarInstagramClick">
             <Icon name="i-ri-instagram-line" aria-hidden="true" />
-          </MyTooltip>
-          <span class="sr-only">Instagram</span>
-        </NuxtLink>
-        <NuxtLink href="https://github.com/andy820621" target="_blank" title="GitHub" class="lt-md:hidden" aria-label="GitHub 個人頁面" rel="noopener noreferrer" md:inline-flex @click="trackNavbarGithubClick">
-          <MyTooltip text="GitHub">
+            <span class="sr-only">Instagram</span>
+          </NuxtLink>
+        </MyTooltip>
+        <MyTooltip text="GitHub">
+          <NuxtLink href="https://github.com/andy820621" target="_blank" class="lt-md:hidden" aria-label="GitHub 個人頁面" rel="noopener noreferrer" md:inline-flex @click="trackNavbarGithubClick">
             <Icon name="i-ri-github-fill" aria-hidden="true" />
-          </MyTooltip>
-          <span class="sr-only">GitHub</span>
-        </NuxtLink>
+            <span class="sr-only">GitHub</span>
+          </NuxtLink>
+        </MyTooltip>
 
         <MyTooltip :text="$t('filtersBar.Search')" :kbds="['meta', 'K']">
           <MyContentSearchButton />

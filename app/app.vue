@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TooltipProvider } from 'reka-ui'
 import { createPersonIdentity, navbarData } from '~~/data'
 import './assets/variable.css'
 import '@unocss/reset/tailwind.css'
@@ -125,7 +126,10 @@ useSchemaOrg([
   <!-- // TODO: Check what i can do more with this. -->
   <NuxtRouteAnnouncer />
 
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
+  <!-- 全站共用一個 provider，移到相鄰的 tooltip 時才不必重新等待 -->
+  <TooltipProvider :delay-duration="500" :skip-delay-duration="300">
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </TooltipProvider>
 </template>

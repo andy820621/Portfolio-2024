@@ -13,15 +13,14 @@ const buttonTitle = computed(() => {
 
 <template>
   <ClientOnly>
-    <button
-      type="button"
-      class="group inline-flex select-none hover:text-gray-700 dark:hover:text-gray-200"
-      :class="{ 'cursor-not-allowed opacity-80': isTransitioning }"
-      :title="buttonTitle"
-      aria-label="Toggle Color Scheme"
-      @click="toggleDark"
-    >
-      <MyTooltip :text="buttonTitle">
+    <MyTooltip :text="buttonTitle">
+      <button
+        type="button"
+        class="group inline-flex select-none hover:text-gray-700 dark:hover:text-gray-200"
+        :class="{ 'cursor-not-allowed opacity-80': isTransitioning }"
+        aria-label="Toggle Color Scheme"
+        @click="toggleDark"
+      >
         <span class="icon-container">
           <!-- 暗色模式圖標 -->
           <template v-if="isDark">
@@ -50,8 +49,8 @@ const buttonTitle = computed(() => {
             />
           </template>
         </span>
-      </MyTooltip>
-    </button>
+      </button>
+    </MyTooltip>
     <template #fallback>
       <div h="[1.4em]" w="[1.4em]" inline-flex items-center justify-center>
         <Icon name="i-line-md-moon" class="icon" />

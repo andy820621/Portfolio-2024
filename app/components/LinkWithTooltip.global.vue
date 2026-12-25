@@ -93,7 +93,6 @@ if (import.meta.env.DEV && !iconName.value && !iconUrl.value) {
     <template #default>
       <NuxtLink
         :to="to"
-        :title="tooltipContent"
         :aria-label="tooltipContent || to"
         class="flex items-center border-b-none!"
         target="_blank"

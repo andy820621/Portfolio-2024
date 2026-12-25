@@ -1,21 +1,18 @@
 <script setup lang="ts">
 import type { TooltipContentProps } from 'reka-ui'
-import { TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
+import { TooltipContent, TooltipPortal, TooltipRoot, TooltipTrigger } from 'reka-ui'
 
 const props = withDefaults(defineProps<{
   text?: string
   kbds?: HotkeyInput[]
-  delayDuration?: number
-  skipDelayDuration?: number
   side?: TooltipContentProps['side']
   align?: TooltipContentProps['align']
   sideOffset?: number
   collisionPadding?: number
   contentClass?: string
+  disabled?: boolean
 }>(), {
   kbds: () => [],
-  delayDuration: 80,
-  skipDelayDuration: 200,
   side: 'bottom',
   align: 'center',
   sideOffset: 8,
@@ -33,39 +30,37 @@ const normalizedKbds = computed(() => props.kbds
 </script>
 
 <template>
-  <TooltipProvider :delay-duration="props.delayDuration" :skip-delay-duration="props.skipDelayDuration">
-    <TooltipRoot v-slot="{ open }">
-      <TooltipTrigger as-child>
-        <slot :open="open" />
-      </TooltipTrigger>
+  <TooltipRoot v-slot="{ open }" :disabled="props.disabled">
+    <TooltipTrigger as-child>
+      <slot :open="open" />
+    </TooltipTrigger>
 
-      <TooltipPortal>
-        <TooltipContent
-          :side="props.side"
-          :align="props.align"
-          :side-offset="props.sideOffset"
-          :collision-padding="props.collisionPadding"
-          class="my-tooltip"
-          :class="props.contentClass"
-        >
-          <slot name="content" :kbds="normalizedKbds">
-            <span v-if="props.text" class="my-tooltip__label">
-              {{ props.text }}
-            </span>
-            <span v-if="normalizedKbds.length" class="my-tooltip__kbds" aria-hidden="true">
-              <kbd
-                v-for="(key, index) in normalizedKbds"
-                :key="index"
-                class="my-tooltip__kbd"
-              >
-                {{ key }}
-              </kbd>
-            </span>
-          </slot>
-        </TooltipContent>
-      </TooltipPortal>
-    </TooltipRoot>
-  </TooltipProvider>
+    <TooltipPortal>
+      <TooltipContent
+        :side="props.side"
+        :align="props.align"
+        :side-offset="props.sideOffset"
+        :collision-padding="props.collisionPadding"
+        class="my-tooltip"
+        :class="props.contentClass"
+      >
+        <slot name="content" :kbds="normalizedKbds">
+          <span v-if="props.text" class="my-tooltip__label">
+            {{ props.text }}
+          </span>
+          <span v-if="normalizedKbds.length" class="my-tooltip__kbds" aria-hidden="true">
+            <kbd
+              v-for="(key, index) in normalizedKbds"
+              :key="index"
+              class="my-tooltip__kbd"
+            >
+              {{ key }}
+            </kbd>
+          </span>
+        </slot>
+      </TooltipContent>
+    </TooltipPortal>
+  </TooltipRoot>
 </template>
 
 <style>
