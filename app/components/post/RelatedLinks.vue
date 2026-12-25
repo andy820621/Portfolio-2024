@@ -60,16 +60,25 @@ function getNoteTriggerLabel(title: string) {
         </a>
 
         <div v-if="link.note" class="shrink-0">
-          <button
-            type="button"
-            :class="noteTriggerClass"
-            :aria-controls="getNoteId(link.href)"
-            :aria-expanded="isNoteOpen(link.href)"
-            :aria-label="getNoteTriggerLabel(link.title)"
-            @click="toggleNote(link.href)"
-          >
-            <Icon name="ri:information-line" size="16" aria-hidden="true" />
-          </button>
+          <!-- hover 只是預覽，觸控裝置靠點擊展開；展開後不再重複顯示預覽 -->
+          <MyTooltip side="top" align="start" :disabled="isNoteOpen(link.href)">
+            <button
+              type="button"
+              :class="noteTriggerClass"
+              :aria-controls="getNoteId(link.href)"
+              :aria-expanded="isNoteOpen(link.href)"
+              :aria-label="getNoteTriggerLabel(link.title)"
+              @click="toggleNote(link.href)"
+            >
+              <Icon name="ri:information-line" size="16" aria-hidden="true" />
+            </button>
+
+            <template #content>
+              <p class="max-w-[18rem] whitespace-normal text-[0.8125rem] font-medium leading-relaxed">
+                {{ link.note }}
+              </p>
+            </template>
+          </MyTooltip>
         </div>
       </div>
 

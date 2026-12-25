@@ -10,6 +10,7 @@ const props = withDefaults(defineProps<{
   sideOffset?: number
   collisionPadding?: number
   contentClass?: string
+  disabled?: boolean
 }>(), {
   kbds: () => [],
   side: 'bottom',
@@ -20,6 +21,7 @@ const props = withDefaults(defineProps<{
 
 defineSlots<{
   default?: (props: { open: boolean }) => any
+  content?: (props: { kbds: string[] }) => any
 }>()
 
 const normalizedKbds = computed(() => props.kbds
@@ -28,7 +30,7 @@ const normalizedKbds = computed(() => props.kbds
 </script>
 
 <template>
-  <TooltipRoot v-slot="{ open }">
+  <TooltipRoot v-slot="{ open }" :disabled="props.disabled">
     <TooltipTrigger as-child>
       <slot :open="open" />
     </TooltipTrigger>
@@ -42,18 +44,20 @@ const normalizedKbds = computed(() => props.kbds
         class="my-tooltip"
         :class="props.contentClass"
       >
-        <span v-if="props.text" class="my-tooltip__label">
-          {{ props.text }}
-        </span>
-        <span v-if="normalizedKbds.length" class="my-tooltip__kbds" aria-hidden="true">
-          <kbd
-            v-for="(key, index) in normalizedKbds"
-            :key="index"
-            class="my-tooltip__kbd"
-          >
-            {{ key }}
-          </kbd>
-        </span>
+        <slot name="content" :kbds="normalizedKbds">
+          <span v-if="props.text" class="my-tooltip__label">
+            {{ props.text }}
+          </span>
+          <span v-if="normalizedKbds.length" class="my-tooltip__kbds" aria-hidden="true">
+            <kbd
+              v-for="(key, index) in normalizedKbds"
+              :key="index"
+              class="my-tooltip__kbd"
+            >
+              {{ key }}
+            </kbd>
+          </span>
+        </slot>
       </TooltipContent>
     </TooltipPortal>
   </TooltipRoot>
