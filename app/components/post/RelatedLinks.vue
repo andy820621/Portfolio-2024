@@ -8,7 +8,7 @@ const { links } = defineProps<{
 const { t } = useI18n()
 const { trackOutboundClick } = useAnalyticsOutboundClick()
 
-const activeMobileNoteHref = ref<string | null>(null)
+const activeNoteHref = ref<string | null>(null)
 const noteTriggerClass = 'text-sub/45 hover:text-primary focus-visible:text-primary -my-2 -mr-2 inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/35'
 
 function handleRelatedLinkClick(href: string) {
@@ -31,12 +31,12 @@ function getNoteId(href: string) {
   return `related-link-note-${href.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 }
 
-function isMobileNoteOpen(href: string) {
-  return activeMobileNoteHref.value === href
+function isNoteOpen(href: string) {
+  return activeNoteHref.value === href
 }
 
-function toggleMobileNote(href: string) {
-  activeMobileNoteHref.value = isMobileNoteOpen(href) ? null : href
+function toggleNote(href: string) {
+  activeNoteHref.value = isNoteOpen(href) ? null : href
 }
 
 function getNoteTriggerLabel(title: string) {
@@ -60,34 +60,13 @@ function getNoteTriggerLabel(title: string) {
         </a>
 
         <div v-if="link.note" class="shrink-0">
-          <div class="hidden md:block">
-            <MyTooltip side="top" align="start">
-              <template #default>
-                <button
-                  type="button"
-                  :class="noteTriggerClass"
-                  :aria-label="getNoteTriggerLabel(link.title)"
-                >
-                  <Icon name="ri:information-line" size="16" aria-hidden="true" />
-                </button>
-              </template>
-
-              <template #content>
-                <p class="max-w-[18rem] whitespace-normal text-[0.8125rem] font-medium leading-relaxed">
-                  {{ link.note }}
-                </p>
-              </template>
-            </MyTooltip>
-          </div>
-
           <button
             type="button"
-            class="md:hidden"
             :class="noteTriggerClass"
             :aria-controls="getNoteId(link.href)"
-            :aria-expanded="isMobileNoteOpen(link.href)"
+            :aria-expanded="isNoteOpen(link.href)"
             :aria-label="getNoteTriggerLabel(link.title)"
-            @click="toggleMobileNote(link.href)"
+            @click="toggleNote(link.href)"
           >
             <Icon name="ri:information-line" size="16" aria-hidden="true" />
           </button>
@@ -95,9 +74,8 @@ function getNoteTriggerLabel(title: string) {
       </div>
 
       <div
-        v-if="link.note && isMobileNoteOpen(link.href)"
+        v-if="link.note && isNoteOpen(link.href)"
         :id="getNoteId(link.href)"
-        class="md:hidden"
       >
         <p class="mt-1 border border-base/15 rounded-md bg-base/95 px-3 py-2 text-[0.8125rem] text-sub font-medium leading-relaxed shadow-base">
           {{ link.note }}
