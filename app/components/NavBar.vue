@@ -180,5 +180,21 @@ function trackNavbarInstagramClick() {
       margin: auto;
     }
   }
+
+  // 窄螢幕讓出 logo 的位置（左邊距 1.25rem + 寬 3rem），圖示平均分配剩餘寬度
+  @media (max-width: 400px) {
+    grid-template-columns: 1fr;
+    padding-left: calc(1.25rem + 3rem + 0.5rem);
+
+    .spacer {
+      display: none;
+    }
+
+    .right {
+      width: 100%;
+      grid-gap: 0;
+      justify-content: space-between;
+    }
+  }
 }
 </style>

@@ -78,8 +78,6 @@ function isHeadingActive(id: string): boolean {
                 :to="{ path: route.path, hash: `#${link.id}` }"
                 class="toc-link block text-xs hover:underline"
                 :class="{ 'text-active': isHeadingActive(link.id) }"
-                :aria-label="`${link.text}的錨點連結`"
-                :title="`${link.text}的錨點連結`"
                 role="link"
                 :aria-current="isHeadingActive(link.id) ? 'location' : undefined"
               >
@@ -91,7 +89,6 @@ function isHeadingActive(id: string): boolean {
                 v-if="isSublistShown && link.children && link.children.length"
                 class="mt-2 pl-3"
                 role="list"
-                :aria-label="`${link.text}的子標題`"
               >
                 <li
                   v-for="sublink in link.children"
@@ -103,8 +100,6 @@ function isHeadingActive(id: string): boolean {
                     :to="{ path: route.path, hash: `#${sublink.id}` }"
                     class="toc-link block text-xs hover:underline"
                     :class="{ 'text-active': isHeadingActive(sublink.id) }"
-                    :aria-label="`${sublink.text}'s anchor link`"
-                    :title="`${sublink.text}'s anchor link`"
                     role="link"
                     :aria-current="isHeadingActive(sublink.id) ? 'location' : undefined"
                   >

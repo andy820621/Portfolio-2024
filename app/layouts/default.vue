@@ -16,6 +16,7 @@
 .gd-container {
   // @apply overflow-x-hidden;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: min-content auto;
   min-height: 100dvh;
 }
