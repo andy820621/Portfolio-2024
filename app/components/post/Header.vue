@@ -6,6 +6,7 @@ interface Props {
   alt?: string
   description?: string
   date?: string
+  updatedAt?: string
   tags?: Array<string>
   wordCount?: number
   readingTime?: number
@@ -43,23 +44,28 @@ const {
     </p>
     <div v-if="date" class="mb-4 w-full flex md:mb-[4rem] md:mt-3 sm:text-xs md:text-base">
       <div class="w-full content-center gap-8 text-right text-black md:flex md:items-start md:justify-between sm:text-sm dark:text-zinc-300">
-        <div class="flex justify-between md:flex-col md:justify-initial">
-          <div class="flex flex-wrap items-center gap-1 font-semibold">
-            <Icon name="ri:calendar-line" />
-            <p class="m-0!">
-              {{ useFormatDate(date, false) || '' }}
-            </p>
-          </div>
+        <div>
+          <div class="flex justify-between md:flex-col md:justify-initial">
+            <div class="flex flex-wrap items-center gap-1 font-semibold">
+              <Icon name="ri:calendar-line" />
+              <p class="m-0!">
+                {{ useFormatDate(date, false) || '' }}
+              </p>
+            </div>
 
-          <div v-if="wordCount" class="mr-1 flex flex-wrap items-center gap-1">
-            <Icon name="ph:read-cv-logo" />
-            <p class="m-0!">
-              {{ wordCount }} {{ $t('words') }}
-            </p>
-            <p v-if="readingTime" class="m-0!">
-              ({{ readingTime }} {{ $t('min') }})
-            </p>
+            <div v-if="wordCount" class="mr-1 flex flex-wrap items-center gap-1">
+              <Icon name="ph:read-cv-logo" />
+              <p class="m-0!">
+                {{ wordCount }} {{ $t('words') }}
+              </p>
+              <p v-if="readingTime" class="m-0!">
+                ({{ readingTime }} {{ $t('min') }})
+              </p>
+            </div>
           </div>
+          <p v-if="updatedAt && updatedAt !== date" class="whitespace-nowrap text-left m-0!">
+            {{ $t('updated on') }} {{ useFormatDate(updatedAt, false, true) }}
+          </p>
         </div>
 
         <div class="my-2 flex gap-1 md:my-0 md:max-w-[70%]">

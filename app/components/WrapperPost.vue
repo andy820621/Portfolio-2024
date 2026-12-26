@@ -43,6 +43,7 @@ const data = computed(() => ({
   alt: mainData.value?.alt,
   ogImage: mainData.value?.ogImage,
   date: mainData.value?.date,
+  updatedAt: mainData.value?.updatedAt,
   tags: mainData.value?.tags || [],
   published: mainData.value?.published ?? true,
   wordCount: mainData.value?.wordCount || 0,
@@ -152,6 +153,7 @@ if (import.meta.client) {
             :image="data.image"
             :alt="data.alt"
             :date="data.date"
+            :updated-at="data.updatedAt"
             :description="data.description"
             :tags="data.tags"
             :word-count="data.wordCount"

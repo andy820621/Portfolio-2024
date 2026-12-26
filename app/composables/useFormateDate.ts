@@ -7,7 +7,7 @@ import 'dayjs/locale/en'
 
 dayjs.extend(localizedFormat)
 
-export function useFormatDate(date: MaybeRefOrGetter<DateLike>, onlyDate = true) {
+export function useFormatDate(date: MaybeRefOrGetter<DateLike>, onlyDate = true, alwaysShowYear = false) {
   const { locale } = useI18n()
 
   return computed(() => {
@@ -16,7 +16,7 @@ export function useFormatDate(date: MaybeRefOrGetter<DateLike>, onlyDate = true)
     const dateValue = dayjs(toValue(date))
     const now = getNowDayjs()
 
-    if (onlyDate || dateValue.year() === now.year()) {
+    if (!alwaysShowYear && (onlyDate || dateValue.year() === now.year())) {
       if (locale.value === 'en') {
         return dateValue.format('MMM D')
       }
