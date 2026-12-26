@@ -15,7 +15,8 @@ html:not(.dark) .shiki {
 
 html:not(.dark) .shiki,
 html:not(.dark) .shiki span {
-  color: var(--s-light, inherit);
+  /* vitesse-light 是為白底設計，灰底上要壓低亮度，對比才夠 */
+  color: oklch(from var(--shiki-default) min(l, 0.49) c h / 1);
   --twoslash-popup-bg: var(--p-color-bg-surface2, var(--clr-bg));
 }
 
