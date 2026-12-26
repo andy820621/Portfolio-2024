@@ -1,7 +1,7 @@
 ---
 title: 2026 Nuxt 4 SEO 優化指南：從架構到內容索引
 date: 2025-12-17
-updatedAt: 2026-06-02
+updatedAt: 2026-12-26
 description: 本篇文章將以個人的雙語內容網站為例，你將會學到如何在 Nuxt 4 做好 SEO。這會是一系列的文章，本篇先注重於架構原則，再進一步給出其他深度文章，並會不定期更新更多實作細節。
 seoTitle: "2026 Nuxt 4 SEO 優化指南：從架構到內容索引"
 seoDescription: "本篇文章將以個人的雙語內容網站為例，你將會學到如何在 Nuxt 4 做好 SEO。這會是一系列的文章，本篇先注重於架構原則，再進一步給出其他深度文章，並會不定期更新更多實作細節。"
@@ -51,17 +51,14 @@ AI 摘要、AI 回答引擎與搜尋型 AI 服務，也會透過公開網頁、�
 
 Nuxt 帶來了很多效能優勢，但也帶來了幾個特殊的 SEO 複雜性，是其他純靜態網站不需要面對的：
 
-**混合渲染的一致性問題**
-Nuxt 4 支援 SSR、SSG 和 SWR，一個站裡可以同時存在不同的渲染策略。
+**混合渲染的一致性問題**：Nuxt 4 支援 SSR、SSG 和 SWR，一個站裡可以同時存在不同的渲染策略。
 但如果沒有統一的 SEO 設定層，不同頁面的 canonical、meta tags 和 sitemap 收錄狀態很容易互相矛盾。
 
-**Hydration 與 INP**
-Google 現在用「Interaction to Next Paint (INP)」評估互動性能。
+**Hydration 與 INP**：Google 現在用「Interaction to Next Paint (INP)」評估互動性能。
 如果 Hydration 過程太慢、使用者點了連結但頁面沒有反應，這些延遲就都會影響排名。
 Nuxt Islands 讓你可以標記哪些元件不需要客戶端 JS，直接輸出純 HTML，是解決這個問題的關鍵工具。
 
-**AI 爬蟲管理**
-GPTBot、ClaudeBot、PerplexityBot 這些 AI 爬蟲的行為和 Googlebot 不同。
+**AI 爬蟲管理**：GPTBot、ClaudeBot、PerplexityBot 這些 AI 爬蟲的行為和 Googlebot 不同。
 你需要明確在 `robots.txt` 裡告訴它們哪些內容可以抓、哪些不行。
 
 ---
@@ -70,25 +67,25 @@ GPTBot、ClaudeBot、PerplexityBot 這些 AI 爬蟲的行為和 Googlebot 不同
 
 ## 每個主題各自解決什麼？
 
-### [Nuxt Sitemap、robots.txt、X-Robots-Tag 與 noindex：網頁索引控制實作](/zh/posts/nuxt-sitemaps-robots-indexing/)
+### [Sitemap、robots.txt、X-Robots-Tag 與 noindex：網頁索引控制實作](/zh/posts/nuxt-sitemaps-robots-indexing/)
 
 這篇文章主題在於：**哪些內容能被發現、抓取與索引？**
 主軸包含 sitemap、動態路由來源一致性、routeRules、robots 與非 production 的 noindex 策略。
 
-### [Nuxt Meta、OG、Twitter Card 與 Schema 結構化資料：網頁 metadata 分層實作](/zh/posts/nuxt-meta-og-schema/)
+### [Meta、OG、Twitter Card 與 Schema 結構化資料：網頁 metadata 分層實作](/zh/posts/nuxt-meta-og-schema/)
 
 這篇文章將處理搜尋預覽與語意層。
 它負責 title、description、OG、Slack unfurls、Rich Results、圖片替代文字，以及如何讓這些資訊共用同一份內容真相。
 
-### [Nuxt Canonical、i18n 與 Internal Linking：網址訊號分層實作](/zh/posts/nuxt-canonical-i18n-internal-linking/)
+### [Canonical、i18n 與 Internal Linking：網址訊號分層實作](/zh/posts/nuxt-canonical-i18n-internal-linking/)
 
 這篇文章將詳解公開 URL 訊號：canonical、hreflang、query params、pagination、trailing slash、URL structure 與內部連結的主題回鏈。
 
-### [Nuxt SEO 驗證、監控與 Authority：能長期維護的設定策略](/zh/posts/nuxt-seo-checklist-monitoring-authority/)
+### [SEO 驗證、監控與 Authority：能長期維護的設定策略](/zh/posts/nuxt-seo-checklist-monitoring-authority/)
 
 這篇文章會將重點放在：pre-launch checklist、post-launch monitoring、Search Console、AI 探索入口與權威度的設計策略。
 
-### [Nuxt URL 管理策略、重新導向策略、重複內容與 llms.txt：內容改版後怎麼維持訊號](/zh/posts/nuxt-url-lifecycle-redirects-llms/)
+### [URL 管理策略、重新導向策略、重複內容與 llms.txt：內容改版後怎麼維持訊號](/zh/posts/nuxt-url-lifecycle-redirects-llms/)
 
 這篇文章將詳解內容修改之後的收尾，包含：重新導向策略、重複內容、404/410、legacy URL cleanup，以及 `llms.txt` 作為 AI 探索入口的角色。
 

@@ -1,7 +1,7 @@
 ---
 title: "2026 Nuxt 4 SEO guide: from architecture to content indexing"
 date: 2025-12-17
-updatedAt: 2026-06-30
+updatedAt: 2026-12-26
 description: "Using my bilingual personal site as the example, this article explains how I approach SEO in Nuxt 4. It starts with the architectural principles, then branches into deeper follow-up articles and implementation details."
 seoTitle: "Nuxt 4 SEO guide: architecture to indexing"
 seoDescription: "A practical Nuxt 4 SEO guide covering architecture, indexing, metadata, sitemaps, canonical signals, and monitoring for a bilingual site."
@@ -51,16 +51,16 @@ AI summaries, answer engines, and search-style AI products also read public page
 
 Nuxt gives you a lot of performance advantages, but it also introduces a few SEO complications that simpler static sites do not have to manage.
 
-**Mixed rendering has to stay consistent**
+**Mixed rendering has to stay consistent.**
 Nuxt 4 lets one site mix SSR, SSG, and SWR.
 Without one consistent SEO layer, canonical URLs, meta tags, and sitemap inclusion rules can easily drift apart between routes.
 
-**Hydration and INP still matter**
+**Hydration and INP still matter.**
 Google now uses Interaction to Next Paint (INP) as a real interaction metric.
 If hydration is slow and a user clicks something before the page responds, that delay becomes part of the experience signal.
 Nuxt Islands helps by letting you ship more HTML and less client-side JavaScript where possible.
 
-**AI crawler policy is now part of baseline SEO**
+**AI crawler policy is now part of baseline SEO.**
 GPTBot, ClaudeBot, and PerplexityBot do not behave exactly like Googlebot.
 You need an explicit robots policy for what these systems are allowed to fetch and what they should stay away from.
 
@@ -70,25 +70,25 @@ That is why I split the most common bilingual Nuxt blog problems into the follow
 
 ## What does each article solve?
 
-### [Nuxt sitemap, robots.txt, X-Robots-Tag, and noindex: indexing control in practice](/posts/nuxt-sitemaps-robots-indexing/)
+### [Sitemap, robots.txt, X-Robots-Tag, and noindex: indexing control in practice](/posts/nuxt-sitemaps-robots-indexing/)
 
 This article answers one question: **which content can be discovered, crawled, and indexed?**
 It focuses on sitemap generation, dynamic-route source consistency, route rules, robots policy, and non-production noindex strategy.
 
-### [Nuxt meta, OG, Twitter Cards, and structured data: a layered metadata implementation](/posts/nuxt-meta-og-schema/)
+### [Meta, OG, Twitter Cards, and structured data: a layered metadata implementation](/posts/nuxt-meta-og-schema/)
 
 This article handles the search-preview and semantic layer.
 It covers titles, descriptions, OG, Slack-style previews, rich results, image alt text, and how all of them should follow the same content truth.
 
-### [Nuxt canonical, i18n, and internal linking: a layered URL-signal implementation](/posts/nuxt-canonical-i18n-internal-linking/)
+### [Canonical, i18n, and internal linking: a layered URL-signal implementation](/posts/nuxt-canonical-i18n-internal-linking/)
 
 This article focuses on public URL signals: canonical URLs, hreflang, query parameters, pagination, trailing slashes, URL structure, and internal return paths between related pages.
 
-### [Nuxt SEO checklist, monitoring, and authority: a setup strategy you can maintain over time](/posts/nuxt-seo-checklist-monitoring-authority/)
+### [SEO checklist, monitoring, and authority: a setup strategy you can maintain over time](/posts/nuxt-seo-checklist-monitoring-authority/)
 
 This article focuses on pre-launch checklists, post-launch monitoring, Search Console habits, AI-facing discovery entry points, and authority as a long-term maintenance strategy.
 
-### [Nuxt URL management, redirect strategy, duplicate content, and llms.txt: how to preserve signals after content changes](/posts/nuxt-url-lifecycle-redirects-llms/)
+### [URL management, redirect strategy, duplicate content, and llms.txt: how to preserve signals after content changes](/posts/nuxt-url-lifecycle-redirects-llms/)
 
 This article focuses on the cleanup work that follows content changes: redirect policy, duplicate content, 404 versus 410, legacy URL cleanup, and the role of `llms.txt` as an AI-facing entry point.
 

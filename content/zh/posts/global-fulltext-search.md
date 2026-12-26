@@ -1,7 +1,7 @@
 ---
 title: 透過 MiniSearch + Nuxt Content 實現全站搜尋、分段索引
 date: 2025/12/19
-updatedAt: 2026-06-01
+updatedAt: 2026-12-26
 description: 我在個人作品集網站上實現 Cmd/Ctrl+K 功能的全站搜尋：用 MiniSearch 與 queryCollectionSearchSections() 讓搜尋理解 Markdown 的章節段落，而不只是簡單的標題搜索。
 seoTitle: "MiniSearch + Nuxt Content 全站搜尋實作"
 seoDescription: "以個人作品集為例，說明如何用 MiniSearch 與 Nuxt Content 建立 Cmd/Ctrl+K 全站搜尋，並讓結果精準對應到章節與段落。"
@@ -46,10 +46,10 @@ sitemap:
 | FlexSearch            | 極致效能/多語系配置彈性更大            | 能做，但設定與調參成本更高（對這個專案而言偏重）                        |
 | Algolia / Meilisearch | 大型站點、需要更完整的搜尋產品能力     | 需要額外服務/費用/維運；不符合我「零依賴」的部署目標                    |
 
-## queryCollectionSearchSections
+## queryCollectionSearchSections 如何提升搜尋品質？
 
-Nuxt Content 提供 [queryCollectionSearchSections](https://content.nuxt.com/docs/utils/query-collection-search-sections) API：
-透過他可以把每篇文件依 heading 拆成多段索引。
+Nuxt Content 提供 [queryCollectionSearchSections](https://content.nuxt.com/docs/utils/query-collection-search-sections) API，透過它可以把每篇文件依 heading 拆成多段索引。
+
 在 `app/composables/useContentSearchIndex.ts`：
 
 - 用 `queryCollectionSearchSections(collectionKey)` **按需拉 sections**
@@ -93,7 +93,7 @@ const instance = new MiniSearch<ContentSearchSection>({
 })
 ```
 
-`storeFields` 會把 `content`（段落文字）一起存起來，後續會用來做 snippet 與 hilight。
+`storeFields` 會把 `content`（段落文字）一起存起來，後續會用來做 snippet 與高亮。
 
 ### 延遲初始化（效能）
 
@@ -155,7 +155,7 @@ return navLinks.value
 
 **score 規則**：
 
-- 如果搜尋詞包含 "navigation"（不分大小寫），所有 nav 項目都會顯示
+- 如果 "navigation" 包含搜尋詞（不分大小寫，輸入 `nav` 就符合），所有 nav 項目都會顯示
 - 標題完全匹配搜尋詞（小寫後）→ score 140
 - 標題或描述包含搜尋詞 → score 100
 
@@ -201,10 +201,12 @@ UI 顯示時會再用固定的分組順序呈現（Posts → Projects → Naviga
 
 ### Score 分布概況
 
-- **Navigation 完全匹配**：140（優先度最高）
-- **MiniSearch 結果**：由演算法決定（通常在 50-100+ 之間）
-- **Navigation 部分匹配**：100
-- **Quick Actions**：90（優先度最低）
+- **Navigation 完全匹配**：固定 140
+- **Navigation 部分匹配**：固定 100
+- **Quick Actions**：固定 90
+- **MiniSearch 結果**：依相關度計算，沒有固定範圍（在這個網站搜尋單一詞彙時，最高分通常不到 20）
+
+因此 Navigation 和 Quick Actions 的分數通常高於文章內容；結果超過 30 筆時，最先被捨去的是相關度最低的內容。
 
 ## UX：搜尋 modal 的互動細節
 

@@ -1,7 +1,7 @@
 ---
 title: Implementing Site-wide Search with MiniSearch + Nuxt Content Using Segmented Indexing
 date: 2025/12/19
-updatedAt: 2026/05/25
+updatedAt: 2026-12-26
 description: "I implemented a site-wide Cmd/Ctrl+K search feature on my portfolio website: using MiniSearch with queryCollectionSearchSections() to make search understand Markdown sections and paragraphs, not just simple title searches."
 seoTitle: "MiniSearch + Nuxt Content Global Search"
 seoDescription: "Build a site-wide Cmd/Ctrl+K search in Nuxt Content with MiniSearch, segmented indexing, and results that jump to matching sections and paragraphs."
@@ -150,7 +150,7 @@ return navLinks.value
 
 **Score rules:**
 
-- If the keyword contains “navigation”, show all nav items
+- If “navigation” contains the keyword (typing `nav` is enough), show all nav items
 - Exact title match → score 140
 - Partial title/description match → score 100
 
@@ -196,10 +196,12 @@ The UI then renders groups in a fixed order (Posts → Projects → Navigation �
 
 ### Score distribution (roughly)
 
-- **Navigation exact match**: 140 (highest)
-- **MiniSearch**: algorithm-based (often ~50–100+)
-- **Navigation partial match**: 100
-- **Quick actions**: 90 (lowest)
+- **Navigation exact match**: fixed 140
+- **Navigation partial match**: fixed 100
+- **Quick actions**: fixed 90
+- **MiniSearch**: relevance-based, with no fixed range (on this site, single-word queries usually top out below 20)
+
+Navigation and quick actions therefore usually outscore content, so the 30-result cap drops the weakest content matches first.
 
 ## UX: search modal details
 
