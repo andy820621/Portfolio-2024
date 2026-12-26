@@ -152,7 +152,7 @@ function onSlideChange(_swiper: SwiperClass) {
       type="button"
       title="Open Light Gallery"
       aria-label="Open Light Gallery"
-      class="rounded-bl-[5px] rounded-tr-[10px]"
+      class="rounded-bl-[5px] rounded-tr-[0.8rem]"
 
       absolute right-0 z-100 h-8 w-8 bg-hex-8883 transition duration-300 print:hidden hover-bg-hex-888381 hover:op100
       @click="openGallery(activeIndex)"

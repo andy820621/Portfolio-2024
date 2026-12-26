@@ -32,7 +32,7 @@ withDefaults(defineProps<Props>(), {
     <NuxtLink :to="path" class="grid grid-cols-1 gap-1 sm:grid-cols-10">
       <div class="sm:col-span-3">
         <NuxtImg
-          class="h-full w-full rounded-t-2xl object-cover object-center shadow-lg transition-transform duration-300 group-hover:scale-[1.02] sm:rounded-l-2xl sm:rounded-t-none"
+          class="h-full w-full object-cover object-center shadow-lg transition-transform duration-300 group-hover:scale-[1.02]"
           :class="imageClass ? imageClass : undefined"
           width="300"
           :src="image"
