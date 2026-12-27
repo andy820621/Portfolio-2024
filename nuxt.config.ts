@@ -501,7 +501,10 @@ export default defineNuxtConfig({
   image: {
     format: ['avif', 'webp', 'jpg', 'png', 'gif'],
     quality: 81,
-    provider: isProduction && isNetlify ? 'none' : 'ipx',
+    provider: isProduction && isNetlify ? 'static' : 'ipx',
+    providers: {
+      static: { provider: '~/providers/static.ts' },
+    },
   },
   content: {
     renderer: {

@@ -124,7 +124,7 @@ node scripts/generate-project-images-map.js   # update project map only
 - **i18n**: `@nuxtjs/i18n` uses `prefix_except_default`. When adding pages, ensure `en` is default and `zh` has matching content or fallback.
 - **Environment variables**: `NUXT_SITE_URL` is the canonical site URL. It is used by `site.url`, `@nuxtjs/i18n` `baseUrl`, social share, sitemap, OG, and other SEO outputs. When `NETLIFY=true`, Nitro preset switches accordingly.
 - **HTML validation**: `@nuxtjs/html-validator` runs outside production. Avoid custom elements that the validator cannot handle.
-- **Image optimization**: `@nuxt/image` provider is currently `none`; uploaded images must be size/format controlled manually, preferably WebP/AVIF.
+- **Image optimization**: `@nuxt/image` production provider on Netlify is `static` (`app/providers/static.ts`), which only encodes spaces and does no transforms; uploaded images must be size/format controlled manually, preferably WebP/AVIF.
 - **Generated outputs**: `public/*-map.json` and `project-images-metadata*.json` must be committed to avoid environment drift.
 - **UnoCSS**: `unocss.config.ts` affects global atomic styles. If adding many custom classes, update Uno config and the ESLint UnoCSS plugin as needed.
 - **Auto-imports**: Nuxt auto-imports these; no manual import needed:
