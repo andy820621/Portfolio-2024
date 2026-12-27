@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { loadNuxtConfig } from '@nuxt/kit'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import staticProvider from '../app/providers/static'
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url))
 
@@ -27,7 +28,15 @@ describe('nuxt image config', () => {
     if (!config.image)
       throw new Error('Expected Nuxt Image config to be enabled.')
 
-    expect(config.image.provider).toBe('none')
+    expect(config.image.provider).toBe('static')
     expect(config.nitro?.prerender?.failOnError).toBe(true)
+  })
+
+  it('encodes spaces so srcset does not cut image URLs short', () => {
+    const { getImage } = staticProvider()
+    const getUrl = (src: string) => getImage(src, { modifiers: {} }, {} as never).url
+
+    expect(getUrl('/gallery-images/Blossoms & Kids.webp')).toBe('/gallery-images/Blossoms%20&%20Kids.webp')
+    expect(getUrl('/gallery-images/Sakura%20Park.webp')).toBe('/gallery-images/Sakura%20Park.webp')
   })
 })

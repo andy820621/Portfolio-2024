@@ -38,7 +38,7 @@
   "dependencies": {
     "@intlify/shared": "^11.4.8",
     "@nuxt/fonts": "^0.14.0",
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxtjs/i18n": "^10.8.0",
     "@sentry/nuxt": "^10.70.0",
     "@takumi-rs/core": "2.10.0",
     "better-sqlite3": "^12.11.1",
