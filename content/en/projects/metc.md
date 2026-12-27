@@ -1,7 +1,7 @@
 ---
 title: Smart Fire Protection System
 date: 2024/3/31
-updatedAt: 2026-06-01
+updatedAt: 2026-12-28
 description: Smart Fire Protection System - Community Disaster Prevention IoT Solution
 seoTitle: "Smart Fire Protection IoT System"
 seoDescription: "A community disaster-prevention platform that combines IoT devices, real-time monitoring, and workflow automation for smarter fire safety management."
@@ -28,8 +28,8 @@ Therefore, we are committed to developing a new smart fire protection system, ai
 ### Target
 
 1. Integration of building Information, real-time status updates, and personnel tracking.
-2. Automatic or manual delivery of equipment maintenance norification.
-3. Enhancing mulfitasking capacity and effciency.
+2. Automatic or manual delivery of equipment maintenance notification.
+3. Enhancing multitasking capacity and efficiency.
 4. Minimizing human errors and operation cost.
 
 ## Introduction
