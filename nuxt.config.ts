@@ -670,7 +670,9 @@ export default defineNuxtConfig({
         '/.well-known/**', // 忽略 Chrome DevTools 請求
       ],
     },
-    minify: true,
+    // 壓縮後再加上 Sentry 上傳 source map 時的插碼，Vue 入口檔會語法錯誤，Netlify function 無法啟動
+    // 只有正式環境會上傳 source map，預覽站測不出來
+    minify: false,
     future: {
       nativeSWR: true,
     },
