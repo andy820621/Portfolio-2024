@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import type { GalleryAlbum } from '~/utils/galleryCollection'
-import { createPersonReference } from '~~/data'
 import { fetchGalleryAlbums } from '~/utils/galleryCollection'
 
-const { t, localeProperties, locale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 
 function getGalleryAlbumPath(slug: string) {
@@ -105,57 +104,7 @@ function clearFilters() {
   selectedTags.value = []
 }
 
-const { baseUrl, route } = useUrl()
-const websiteId = buildSchemaNodeId(baseUrl.value, 'website')
-const nowPageId = buildSchemaPageNodeId(baseUrl.value, route.path, 'webpage')
-const itemListId = buildSchemaPageNodeId(baseUrl.value, route.path, 'itemlist')
-
-const licensePageUrl = locale.value === 'en'
-  ? 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
-  : 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-Hant'
-
-const itemListElement = computed(() => galleryGroupsList.value.map((group, index) => ({
-  '@type': 'ListItem',
-  'position': index + 1,
-  'item': {
-    '@type': 'CreativeWork',
-    'name': group.title,
-    'url': buildCanonicalSiteUrl(baseUrl.value, getGalleryAlbumPath(group.slug)),
-    'thumbnail': resolveStaticOgImageUrl(baseUrl.value, group.coverImage),
-    'description': group.description || t('galleryPage.title'),
-    'keywords': group.tags || undefined,
-    // 授權資訊
-    'license': licensePageUrl,
-    'acquireLicensePage': buildCanonicalSiteUrl(baseUrl.value, localePath('license')),
-    'creditText': 'BarZ Hsieh',
-    'creator': createPersonReference({ baseUrl: baseUrl.value }),
-    'copyrightNotice': '2024-PRESENT © BarZ Hsieh',
-  },
-})))
-
-useSchemaOrg([
-  defineWebPage({
-    '@id': nowPageId,
-    '@type': ['WebPage', 'CollectionPage'],
-    'name': t('galleryPage.title'),
-    'description': t('galleryPage.seoDescription'),
-    'url': buildCanonicalSiteUrl(baseUrl.value, route.path),
-    'inLanguage': localeProperties.value.language,
-    'isPartOf': {
-      '@id': websiteId,
-    },
-    'mainEntity': {
-      '@id': itemListId,
-    },
-  }),
-
-  defineItemList(computed(() => ({
-    '@id': itemListId,
-    '@type': 'ItemList',
-    'numberOfItems': galleryGroupsList.value.length,
-    'itemListElement': itemListElement.value,
-  }))),
-])
+useGallerySchema(galleryGroupsList.value)
 </script>
 
 <template>

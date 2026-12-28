@@ -168,69 +168,7 @@ usePageSeo({
   ],
 })
 
-// Schema.org
-const { localeProperties } = useI18n()
-const { baseUrl, route } = useUrl()
-const websiteId = buildSchemaNodeId(baseUrl.value, 'website')
-const nowPageId = buildSchemaPageNodeId(baseUrl.value, route.path, 'webpage')
-const itemListId = buildSchemaPageNodeId(baseUrl.value, route.path, 'itemlist')
-
-const itemListElement = demoItems.value?.map((item, index) => {
-  // 參考 item.vue 中的邏輯，確定最佳 URL
-  let bestUrl = buildCanonicalSiteUrl(baseUrl.value, route.path)
-
-  // 按優先級檢查可用連結
-  if (item.content.link) {
-    bestUrl = item.content.link
-  }
-  else if (item.content.github) {
-    bestUrl = item.content.github
-  }
-  else if (item.content.codepen) {
-    bestUrl = item.content.codepen
-  }
-
-  return {
-    '@type': 'ListItem',
-    'name': item.title,
-    'position': index + 1,
-    'item': {
-      '@type': 'WebApplication',
-      'name': item.title,
-      'description': item.content.description || '',
-      'applicationCategory': 'WebApplication',
-      'url': bestUrl,
-      'operatingSystem': 'Any',
-      'screenshot': item.thumbnailType && item.thumbnailType === 'webp'
-        ? `${normalizeBaseSiteUrl(baseUrl.value)}/demos/thumbnail/${item.baseName}.${item.thumbnailType}`
-        : undefined,
-    },
-  }
-})
-
-useSchemaOrg([
-  defineWebPage({
-    '@id': nowPageId,
-    '@type': 'CollectionPage',
-    'name': t('demosPage.title'),
-    'description': t('demosPage.seoDescription'),
-    'url': buildCanonicalSiteUrl(baseUrl.value, route.path),
-    'inLanguage': localeProperties.value.language,
-    'isPartOf': {
-      '@id': websiteId,
-    },
-    'mainEntity': {
-      '@id': itemListId,
-    },
-  }),
-
-  defineItemList({
-    '@id': itemListId,
-    '@type': 'ItemList',
-    'numberOfItems': demoItems.value?.length || 0,
-    'itemListElement': itemListElement || [],
-  }),
-])
+useDemosSchema(demoItems.value ?? [])
 </script>
 
 <template>
