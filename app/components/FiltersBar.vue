@@ -34,7 +34,7 @@ function removeTag(tag: string) {
 
 <template>
   <section class="px-2 pb-2 sm:px-6 sm:pb-4">
-    <div class="glass-effect relative z-30 rounded-xl px-4 py-3 shadow-sm lg:p-6">
+    <div class="glass-panel relative z-30 rounded-xl px-4 py-3 shadow-sm lg:p-6">
       <div class="flex flex-col gap-4 md:flex-row md:items-start">
         <div class="w-full md:flex-1">
           <ContentSearch v-model:search-test="searchText" />
@@ -76,43 +76,3 @@ function removeTag(tag: string) {
     </div>
   </section>
 </template>
-
-<style scoped>
-.glass-effect {
-  --border-width: 1px;
-  --border-start: color-mix(in oklab, var(--clr-primary-green) 50%, transparent);
-  --border-end: color-mix(in oklab, var(--clr-primary-green) 10%, transparent);
-  --background-color: color-mix(in oklab, var(--clr-primary-green) 10%, transparent);
-
-  position: relative;
-  background-color: var(--background-color);
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);
-  border: none;
-}
-
-:global(.dark .glass-effect) {
-  --border-start: color-mix(in oklab, var(--clr-text) 24%, transparent);
-  --border-end: color-mix(in oklab, var(--clr-text) 5%, transparent);
-  --background-color: color-mix(in oklab, var(--clr-dark-green) 30%, transparent);
-}
-
-.glass-effect::before {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-  inset: 0;
-  border-radius: inherit;
-  border: var(--border-width) solid transparent;
-  background: linear-gradient(135deg, var(--border-start), var(--border-end)) border-box;
-  -webkit-mask:
-    linear-gradient(var(--clr-white) 0 0) padding-box,
-    linear-gradient(var(--clr-white) 0 0);
-  mask:
-    linear-gradient(var(--clr-white) 0 0) padding-box,
-    linear-gradient(var(--clr-white) 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-</style>

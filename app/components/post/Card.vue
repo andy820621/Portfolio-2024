@@ -28,7 +28,7 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <article class="glass-card group m-2 overflow-hidden rounded-xl text-base shadow-base transition-shadow duration-300 hover:shadow-base-hover">
+  <article class="glass-panel group m-2 overflow-hidden rounded-xl text-base shadow-base transition-shadow duration-300 hover:shadow-base-hover">
     <NuxtLink :to="path" class="grid grid-cols-1 gap-1 sm:grid-cols-10">
       <div class="sm:col-span-3">
         <NuxtImg
@@ -85,41 +85,7 @@ withDefaults(defineProps<Props>(), {
 </template>
 
 <style scoped>
-.glass-card {
-  --border-width: 1px;
-  --border-start: color-mix(in oklab, var(--clr-primary-green) 50%, transparent);
-  --border-end: color-mix(in oklab, var(--clr-primary-green) 10%, transparent);
-  --background-color: color-mix(in oklab, var(--clr-primary-green) 10%, transparent);
-
-  position: relative;
-  background-color: var(--background-color);
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);
-  border: none;
-}
-
-:global(.dark .glass-card) {
-  --border-start: color-mix(in oklab, var(--clr-text) 24%, transparent);
-  --border-end: color-mix(in oklab, var(--clr-text) 5%, transparent);
-  --background-color: color-mix(in oklab, var(--clr-text) 8%, transparent);
-}
-
-.glass-card::before {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-  inset: 0;
-  border-radius: inherit;
-  border: var(--border-width) solid transparent;
-  background: linear-gradient(135deg, var(--border-start), var(--border-end)) border-box;
-  -webkit-mask:
-    linear-gradient(var(--clr-white) 0 0) padding-box,
-    linear-gradient(var(--clr-white) 0 0);
-  mask:
-    linear-gradient(var(--clr-white) 0 0) padding-box,
-    linear-gradient(var(--clr-white) 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+.glass-panel {
+  --glass-bg-dark: color-mix(in oklab, var(--clr-text) 8%, transparent);
 }
 </style>
