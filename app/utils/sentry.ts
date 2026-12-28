@@ -214,7 +214,7 @@ export function createSentryInitOptions(input: SentryInitOptionsInput) {
         response: { deny: visitorDataTerms },
       },
       httpBodies: [],
-      urlQueryParams: { deny: visitorDataTerms },
+      urlQueryParams: false,
       databaseQueryData: false,
     },
     tracesSampleRate: input.enabled ? 1 : 0,
