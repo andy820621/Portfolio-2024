@@ -68,7 +68,7 @@
 
 ## Tech Stack and Environment
 
-- Node.js 22.22.1 (`package.json#engines` and `volta.node`). Prefer Volta. Package manager version follows `package.json#packageManager`; after upgrading, run `pnpm sync:pnpm` to sync docs.
+- Node.js 22.24.0 (`package.json#engines` and `volta.node`). Prefer Volta. Package manager version follows `package.json#packageManager`; after upgrading, run `pnpm sync:pnpm` to sync docs.
 - For Node commands, agents should prefer Volta, e.g. `volta run node ...`, to ensure the project Node version.
 - Nuxt 4, Vue 3, TypeScript 5, UnoCSS.
 - Main modules: `@nuxt/content` (Markdown + search), `@nuxtjs/i18n` (`prefix_except_default` strategy), `@nuxtjs/seo`, `@nuxt/image`, `@nuxt/fonts`, `@nuxtjs/html-validator`, `nuxt-delay-hydration`, `nuxt-headlessui`, `floating-vue/nuxt`, `@stefanobartoletti/nuxt-social-share`.

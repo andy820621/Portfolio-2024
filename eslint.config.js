@@ -11,6 +11,7 @@ export default antfu(
       'pnpm/json-prefer-workspace-settings': 'off',
       'pnpm/json-enforce-catalog': 'off',
       'pnpm/yaml-enforce-settings': 'off',
+      'antfu/reasonable-newline': 'off',
     },
   },
 )

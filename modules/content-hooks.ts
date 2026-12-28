@@ -15,6 +15,10 @@ export default defineNuxtModule({
       if (file.extension !== '.md' || (!file.id.startsWith('posts') && !file.id.startsWith('projects')))
         return
 
+      // 斜線日期（2025/5/10）會被解析成本地時間，但 @nuxt/content 3.16 起以 UTC 儲存，在 UTC+8 會早一天
+      if (typeof content.date === 'string')
+        content.date = content.date.replace(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/, (_match, year, month, day) => `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`)
+
       const wordCount = countWords(content.body as MarkdownRoot)
 
       // 根據路徑判斷語言

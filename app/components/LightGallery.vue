@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { LightGallerySettings } from 'lightgallery/lg-settings'
-import type { LightGallery } from 'lightgallery/lightgallery'
+import type { LightGallery, LightGallerySettings } from 'lightgallery'
 import type lgShareType from 'lightgallery/plugins/share'
 import type lgThumbnailType from 'lightgallery/plugins/thumbnail'
 import type lgZoomType from 'lightgallery/plugins/zoom'
@@ -60,6 +59,9 @@ async function openLightGallery(startIndex: number) {
     index: startIndex,
     plugins: [lgThumbnail, lgZoom, lgShare],
     mode: 'lg-slide',
+    // lightGallery 3 在手機預設會隱藏縮放按鈕，並改用系統分享且失敗時沒有備援，這裡維持原本的操作
+    mobileSettings: { controls: false, showCloseIcon: false, download: false, showGestureButtons: true },
+    preferNativeShare: false,
   })
 
   lightGalleryInstance.value.openGallery(startIndex)
