@@ -18,8 +18,12 @@ export default defineNuxtPlugin({
         return
 
       redirecting = true
+      // i18n 會把暫用的預設語系寫進 cookie；轉址前就離開或重新整理時也要寫回，否則下次會停在英文
+      const restoreCookie = () => nuxtApp.$i18n.setLocaleCookie(detectedLocale)
+      window.addEventListener('pagehide', restoreCookie)
       nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
-        nuxtApp.$i18n.setLocaleCookie(detectedLocale)
+        window.removeEventListener('pagehide', restoreCookie)
+        restoreCookie()
         nuxtApp.runWithContext(() => navigateTo(nuxtApp.$switchLocalePath(detectedLocale), { replace: true }))
       })
     })
