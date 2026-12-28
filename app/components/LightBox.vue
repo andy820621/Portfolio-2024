@@ -86,6 +86,9 @@ onMounted(async () => {
       dynamic: true,
       dynamicEl,
       plugins,
+      // lightGallery 3 在手機預設會隱藏縮放按鈕，並改用系統分享且失敗時沒有備援，這裡維持原本的操作
+      mobileSettings: { controls: false, showCloseIcon: false, download: false, showGestureButtons: true },
+      preferNativeShare: false,
     })
 
     if (popup.value) {

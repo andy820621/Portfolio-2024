@@ -59,6 +59,9 @@ async function openLightGallery(startIndex: number) {
     index: startIndex,
     plugins: [lgThumbnail, lgZoom, lgShare],
     mode: 'lg-slide',
+    // lightGallery 3 在手機預設會隱藏縮放按鈕，並改用系統分享且失敗時沒有備援，這裡維持原本的操作
+    mobileSettings: { controls: false, showCloseIcon: false, download: false, showGestureButtons: true },
+    preferNativeShare: false,
   })
 
   lightGalleryInstance.value.openGallery(startIndex)
