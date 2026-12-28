@@ -70,7 +70,10 @@ const metas = computed(() => localeHead.value.meta?.map((meta) => {
 }) || [])
 
 useHead({
-  htmlAttrs: localeHead.value.htmlAttrs,
+  htmlAttrs: {
+    lang: () => localeHead.value.htmlAttrs.lang,
+    dir: () => localeHead.value.htmlAttrs.dir,
+  },
   // `%s` means The current page title., `%separator` defaults to a pipe character `|`
   titleTemplate: `%s %separator %siteName`,
   templateParams: {
