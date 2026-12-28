@@ -15,8 +15,6 @@ export type ContentSearchSection = SearchResult & {
   documentPath: string // 不帶錨點的 path: 用來對應列表
 }
 
-export type SearchSectionsFn = (query: string) => ContentSearchSection[]
-
 // Lazy search index: sections are cached in useState, MiniSearch instances live in module memory.
 export function useContentSearchIndex(folderName = 'projects') {
   const { locale } = useI18n()

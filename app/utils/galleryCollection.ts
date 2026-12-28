@@ -22,16 +22,12 @@ export interface GalleryAlbum {
 
 const galleryImagesMetadataMap = galleryImagesMetadata as GalleryImagesMetadata
 
-function createGalleryQuery() {
-  return queryCollection('gallery')
-}
-
 export function sortGalleryAlbums(albums: GalleryAlbum[]) {
   return [...albums].sort((a, b) => a.order - b.order)
 }
 
 export async function fetchGalleryAlbums(): Promise<GalleryAlbum[]> {
-  const albums = await createGalleryQuery()
+  const albums = await queryCollection('gallery')
     .where('published', '=', true)
     .all() as unknown as GalleryAlbum[]
 
@@ -40,20 +36,6 @@ export async function fetchGalleryAlbums(): Promise<GalleryAlbum[]> {
   return sortGalleryAlbums(
     enrichGalleryAlbumsWithCoverDimensions(albums, galleryImagesMetadataMap),
   )
-}
-
-export async function fetchGalleryAlbumById(id: string): Promise<GalleryAlbum | null> {
-  return await createGalleryQuery()
-    .where('published', '=', true)
-    .where('albumId', '=', id)
-    .first() as unknown as GalleryAlbum | null
-}
-
-export async function fetchGalleryAlbumBySlug(slug: string): Promise<GalleryAlbum | null> {
-  return await createGalleryQuery()
-    .where('published', '=', true)
-    .where('slug', '=', slug)
-    .first() as unknown as GalleryAlbum | null
 }
 
 export async function resolveGalleryAlbumRouteSegment(segment: string): Promise<GalleryAlbum | null> {

@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { breakpointsTailwind } from '@vueuse/core'
-import { useStableYear } from '~~/app/composables/useStableNow'
-import { createPersonReference } from '~~/data'
 import { resolveGalleryAlbumRouteSegment } from '~/utils/galleryCollection'
 
 const LightGallery = defineAsyncComponent(() => import('@/components/LightGallery.vue'))
@@ -61,7 +59,7 @@ if (error.value) {
   })
 }
 
-const { localeProperties, locale } = useI18n()
+const { locale } = useI18n()
 
 const localizedAlbumTitle = computed(() => {
   if (locale.value === 'zh')
@@ -170,84 +168,7 @@ usePageSeo({
   ].filter(Boolean).join(', '),
 })
 
-// 將這段代碼放在 usePageSeo 之後
-const { baseUrl } = useUrl()
-const { getBreadcrumbListSchema } = useBreadcrumb()
-const albumData = album.value
-const galleryImages = galleryImageUrls.value
-
-const websiteId = buildSchemaNodeId(baseUrl.value, 'website')
-const nowPageId = buildSchemaPageNodeId(baseUrl.value, route.path, 'webpage')
-const imageListId = buildSchemaPageNodeId(baseUrl.value, route.path, 'imagelist')
-
-// 創意共享授權 URL
-const licensePageUrl = locale.value === 'en'
-  ? 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
-  : 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-Hant'
-
-const stableYear = useStableYear()
-const imageDefinitions: any[] = []
-
-const itemListElement = galleryImages.map((src, index) => {
-  const imageId = buildSchemaPageNodeId(baseUrl.value, route.path, `image-${index + 1}`)
-
-  imageDefinitions.push(
-    defineImage({
-      '@id': imageId,
-      '@type': 'ImageObject',
-      'contentUrl': resolveStaticOgImageUrl(baseUrl.value, src),
-      'url': resolveStaticOgImageUrl(baseUrl.value, src),
-      'name': `${albumData.title} - Image ${index + 1}`,
-      'description': `${albumData.title} gallery image ${index + 1}`,
-      'representativeOfPage': index === 0,
-      'encodingFormat': 'image/webp',
-      'inLanguage': localeProperties.value.language,
-      'license': licensePageUrl,
-      'acquireLicensePage': buildCanonicalSiteUrl(baseUrl.value, localePath('license')),
-      'creditText': 'BarZ Hsieh',
-      'creator': createPersonReference({ baseUrl: baseUrl.value }),
-      'copyrightNotice': '2024-PRESENT © BarZ Hsieh',
-      'copyrightYear': stableYear.value,
-      'copyrightHolder': createPersonReference({ baseUrl: baseUrl.value }),
-    }),
-  )
-
-  return {
-    '@type': 'ListItem',
-    'position': index + 1,
-    'item': {
-      '@id': imageId,
-    },
-  }
-})
-
-useSchemaOrg([
-  defineWebPage({
-    '@id': nowPageId,
-    '@type': 'WebPage',
-    'name': albumData.title,
-    'description': albumData.description,
-    'url': buildCanonicalSiteUrl(baseUrl.value, route.path),
-    'inLanguage': localeProperties.value.language,
-    'isPartOf': {
-      '@id': websiteId,
-    },
-    'mainEntity': {
-      '@id': imageListId,
-    },
-  }),
-
-  defineItemList({
-    '@id': imageListId,
-    '@type': 'ItemList',
-    'numberOfItems': galleryImages.length,
-    itemListElement,
-  }),
-
-  defineBreadcrumb(getBreadcrumbListSchema(albumData.title)),
-
-  ...imageDefinitions,
-])
+useAlbumSchema(album.value, galleryImageUrls.value)
 </script>
 
 <template>

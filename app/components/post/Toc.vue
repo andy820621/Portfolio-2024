@@ -50,7 +50,7 @@ function isHeadingActive(id: string): boolean {
 <template>
   <div class="hidden justify-self-end lg:col-span-3 lg:block">
     <div class="sticky top-10 overflow-y-auto">
-      <div class="glass-effect rounded-xl px-4 py-3 shadow-sm">
+      <div class="glass-panel min-w-[200px] rounded-xl px-4 py-3 shadow-sm">
         <div class="toc-header" mb-3 flex items-center border-b pb-2 space-x-2>
           <Icon name="i-ri-menu-2-fill" aria-hidden="true" />
           <h2
@@ -116,48 +116,6 @@ function isHeadingActive(id: string): boolean {
 </template>
 
 <style lang="scss" scoped>
-.glass-effect {
-  /* 抽取 magic number */
-  --toc-min-width: 200px;
-  min-width: var(--toc-min-width);
-
-  --border-width: 1px;
-  --border-start: color-mix(in oklab, var(--clr-primary-green) 50%, transparent);
-  --border-end: color-mix(in oklab, var(--clr-primary-green) 10%, transparent);
-  --background-color: color-mix(in oklab, var(--clr-primary-green) 10%, transparent);
-
-  position: relative;
-  background-color: var(--background-color);
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);
-  border: none;
-
-  :global(.dark &) {
-    --border-start: color-mix(in oklab, var(--clr-text) 24%, transparent);
-    --border-end: color-mix(in oklab, var(--clr-text) 5%, transparent);
-    --background-color: color-mix(in oklab, var(--clr-dark-green) 30%, transparent);
-  }
-}
-
-.glass-effect::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: var(--border-width) solid transparent;
-  background: linear-gradient(135deg, var(--border-start), var(--border-end)) border-box;
-  -webkit-mask:
-    linear-gradient(#fff 0 0) padding-box,
-    linear-gradient(#fff 0 0);
-  mask:
-    linear-gradient(#fff 0 0) padding-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 2;
-}
-
 .toc-header {
   border-color: var(--clr-border);
 }

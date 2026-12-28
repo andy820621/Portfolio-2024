@@ -45,13 +45,3 @@ export function countWords(content: ContentInput): number {
 
   return 0
 }
-
-/**
- * 計算 Nuxt Content 文檔中的單詞數量
- * @param doc Nuxt Content 文檔物件
- * @param doc.body Markdown 內容的 body
- * @returns 單詞數量
- */
-export function countDocumentWords(doc: { body?: MarkdownRoot | null }): number {
-  return doc?.body ? countWords(doc.body) : 0
-}
