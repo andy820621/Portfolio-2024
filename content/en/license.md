@@ -22,7 +22,7 @@ All photography works and content on this website (BarZ Hsieh's Personal Website
 
 For commercial licensing or other inquiries, please contact me via:
 
-- **Email**: [Contact Email](mailto:andy820621@email.com)
+- **Email**: [Contact Email](mailto:andy820621@gmail.com)
 - **GitHub**: [@andy820621](https://github.com/andy820621)
 
 ## Full License Terms

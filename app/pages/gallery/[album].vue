@@ -182,7 +182,7 @@ const imageListId = buildSchemaPageNodeId(baseUrl.value, route.path, 'imagelist'
 
 // 創意共享授權 URL
 const licensePageUrl = locale.value === 'en'
-  ? 'https://creativecommons.org/licenses/by/4.0/'
+  ? 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
   : 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-Hant'
 
 const stableYear = useStableYear()
@@ -285,10 +285,10 @@ useSchemaOrg([
       <!-- 圖片網格 -->
       <div
         v-else-if="images && images.length"
-        grid="~ cols-2 sm:cols-2 lg:cols-3 2xl:cols-4 gap-1 sm:gap-2 lg:gap-[.55rem]"
+        grid="~ cols-2 gap-1 2xl:cols-4 lg:cols-3 sm:cols-2 lg:gap-[.55rem] sm:gap-2"
         class="text-zinc-600"
       >
-        <div v-for="(items, colIdx) in parts" :key="colIdx" flex="~ col gap-1 sm:gap-2 lg:gap-[.55rem]">
+        <div v-for="(items, colIdx) in parts" :key="colIdx" flex="~ col gap-1 lg:gap-[.55rem] sm:gap-2">
           <div
             v-for="(image, rowIdx) in items"
             :key="rowIdx"

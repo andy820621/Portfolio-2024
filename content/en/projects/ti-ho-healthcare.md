@@ -1,7 +1,7 @@
 ---
 title: Ti-He Healthcare Official Website
 date: 2022/10/15
-updatedAt: 2026-06-01
+updatedAt: 2026-12-28
 description: Ti-He Healthcare official website.
 seoTitle: "Ti-He Healthcare Brand Website"
 seoDescription: "A brand website for Ti-He Healthcare, focused on accessibility, clear product communication, and a polished healthcare industry presentation."
@@ -66,8 +66,7 @@ For the website development, we chose HTML, CSS, and JavaScript as the main tech
 
 ### Results Presentation
 
-::
-ProjectLightBox{folder="ti-ho-healthcare"}
+::ProjectLightBox{folder="ti-ho-healthcare"}
 ::
 
 ### Conclusion

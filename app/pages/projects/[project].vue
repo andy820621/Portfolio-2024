@@ -49,7 +49,7 @@ const nowPageId = buildSchemaPageNodeId(baseUrl.value, route.path, 'webpage')
 const articleId = buildSchemaPageNodeId(baseUrl.value, route.path, 'article')
 const personId = buildSchemaNodeId(baseUrl.value, 'identity')
 const licensePageUrl = locale.value === 'en'
-  ? 'https://creativecommons.org/licenses/by/4.0/'
+  ? 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
   : 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-Hant'
 
 // 在開發環境中檢查必要欄位
