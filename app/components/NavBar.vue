@@ -36,7 +36,7 @@ function trackNavbarInstagramClick() {
 <template>
   <header class="header z-40">
     <NuxtLink
-      class="absolute m-5 h-12 w-12 select-none outline-none xl:fixed"
+      class="absolute m-5 h-12 w-12 select-none xl:fixed"
       :to="localePath('/')"
       :aria-label="$t('home')"
       :title="$t('home')"
@@ -159,14 +159,14 @@ function trackNavbarInstagramClick() {
     color: inherit;
     transition: opacity 0.2s ease;
     opacity: 0.6;
-    outline: none;
 
     span.iconify {
       font-size: 1.3rem;
     }
   }
 
-  a:hover {
+  a:hover,
+  a:focus-visible {
     opacity: 1;
     text-decoration-color: inherit;
   }

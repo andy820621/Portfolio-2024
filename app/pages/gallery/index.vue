@@ -111,7 +111,7 @@ const nowPageId = buildSchemaPageNodeId(baseUrl.value, route.path, 'webpage')
 const itemListId = buildSchemaPageNodeId(baseUrl.value, route.path, 'itemlist')
 
 const licensePageUrl = locale.value === 'en'
-  ? 'https://creativecommons.org/licenses/by/4.0/'
+  ? 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
   : 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-Hant'
 
 const itemListElement = computed(() => galleryGroupsList.value.map((group, index) => ({

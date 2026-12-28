@@ -22,7 +22,7 @@ keywords: [授權, 版權, CC, Creative Commons, BarZ Hsieh]
 
 如需商業授權或有其他疑問，請透過以下方式聯絡我：
 
-- **Email**: [聯絡信箱](mailto:andy820621@email.com)
+- **Email**: [聯絡信箱](mailto:andy820621@gmail.com)
 - **GitHub**: [@andy820621](https://github.com/andy820621)
 
 ## 完整授權條款
