@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LightGallery } from 'lightgallery/lightgallery'
+import type { LightGallery } from 'lightgallery'
 import type { Swiper as SwiperClass, SwiperModule } from 'swiper/types'
 import 'swiper/css'
 import 'swiper/css/navigation'

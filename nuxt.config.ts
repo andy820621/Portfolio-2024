@@ -181,6 +181,9 @@ export default defineNuxtConfig({
     canonicalLowercase: false,
     redirectToCanonicalSiteUrl: true,
   },
+  // @nuxtjs/seo v6 預設會帶入這兩個模組；llms.txt 已由 nuxt-llms 產生，舊 chunk 失效由 chunk-reload-hydration 處理
+  aiReady: false,
+  skewProtection: false,
   linkChecker: {
     enabled: !isProduction,
     skipInspections: [
@@ -243,6 +246,8 @@ export default defineNuxtConfig({
     authToken: process.env.SENTRY_AUTH_TOKEN,
     org: process.env.SENTRY_ORG,
     project: process.env.SENTRY_PROJECT,
+    // v11 的建置期插碼會讓壓縮後的 vue/server-renderer 語法錯誤，Netlify function 無法啟動
+    buildTimeInstrumentation: false,
     sourcemaps: {
       disable: !sentrySourceMapUploadEnabled,
       filesToDeleteAfterUpload: [

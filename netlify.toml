@@ -2,7 +2,7 @@
 command = "NODE_ENV=production SENTRY_RELEASE=${COMMIT_REF:-${SENTRY_RELEASE:-local-build}} NODE_OPTIONS='--max-old-space-size=3072' pnpm run build"
 
 [build.environment]
-NODE_VERSION = "22.22.1"
+NODE_VERSION = "22.24.0"
 PNPM_FLAGS = "--shamefully-hoist"
 # AWS Lambda requires specific GLIBC version - ensure proper rebuild
 AWS_LAMBDA_JS_RUNTIME = "nodejs22.x"

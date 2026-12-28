@@ -36,6 +36,9 @@ interface SentryInitOptionsInput {
 
 type SentryErrorEventLike = Partial<ErrorEvent>
 
+// Sentry v11 遷移指南中，等同 v10 `sendDefaultPii: false` 的過濾字詞
+const visitorDataTerms = ['forwarded', '-ip', 'remote-', 'via', '-user']
+
 function asRecord(value: unknown): Record<string, unknown> | undefined {
   if (!value || typeof value !== 'object')
     return undefined
@@ -202,7 +205,18 @@ export function createSentryInitOptions(input: SentryInitOptionsInput) {
     enabled: !!input.enabled,
     environment: input.environment,
     release: input.release,
-    sendDefaultPii: false,
+    // Sentry v11 移除 sendDefaultPii，未設定時預設會收集訪客 IP、cookie 與 body
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: {
+        request: { deny: visitorDataTerms },
+        response: { deny: visitorDataTerms },
+      },
+      httpBodies: [],
+      urlQueryParams: { deny: visitorDataTerms },
+      databaseQueryData: false,
+    },
     tracesSampleRate: input.enabled ? 1 : 0,
   }
 }

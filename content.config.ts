@@ -1,7 +1,8 @@
-import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineCollection, defineContentConfig } from '@nuxt/content'
 import { defineRobotsSchema } from '@nuxtjs/robots/content'
 import { defineSitemapSchema } from '@nuxtjs/sitemap/content'
 import { defineOgImageSchema } from 'nuxt-og-image/content'
+import { z } from 'zod'
 
 // SEO schema fields，取代已棄用的 asSeoCollection
 const baseSeoSchemaFields = {
@@ -53,7 +54,7 @@ const commonContentSchema = z.object({
   seoTitle: z.string().optional(),
   seoDescription: z.string().optional(),
   date: z.coerce.date(),
-  config: z.record(z.unknown()).optional(),
+  config: z.record(z.string(), z.unknown()).optional(),
   keywords: z.array(z.string()).optional(),
   updatedAt: z.coerce.date().optional(),
   published: z.boolean().default(true),
@@ -74,7 +75,7 @@ const articleSchema = z.object({
   tags: z.array(z.string()),
   published: z.boolean().default(true),
   rawbody: z.string(),
-  config: z.record(z.unknown()).optional(),
+  config: z.record(z.string(), z.unknown()).optional(),
   imageClass: z.string().optional(),
   keywords: z.array(z.string()).optional(),
   wordCount: z.number().optional(),
@@ -101,7 +102,7 @@ const projectSchema = z.object({
   tags: z.array(z.string()),
   published: z.boolean().default(true),
   rawbody: z.string(),
-  config: z.record(z.unknown()).optional(),
+  config: z.record(z.string(), z.unknown()).optional(),
   imageClass: z.string().optional(),
   keywords: z.array(z.string()).optional(),
   wordCount: z.number().optional(),
@@ -123,7 +124,7 @@ const demoSchema = z.object({
   tags: z.array(z.string()),
   published: z.boolean().default(true),
   date: z.coerce.date().optional(),
-  config: z.record(z.unknown()).optional(),
+  config: z.record(z.string(), z.unknown()).optional(),
   updatedAt: z.coerce.date().optional(),
   keywords: z.array(z.string()).optional(),
 })

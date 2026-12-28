@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { LightGallerySettings } from 'lightgallery/lg-settings'
-import type { LightGallery } from 'lightgallery/lightgallery'
+import type { LightGallery, LightGallerySettings } from 'lightgallery'
 import type lgShareType from 'lightgallery/plugins/share'
 import type lgThumbnailType from 'lightgallery/plugins/thumbnail'
 import type lgZoomType from 'lightgallery/plugins/zoom'
