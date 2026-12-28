@@ -115,14 +115,32 @@ const cols = computed(() => {
   return 1
 })
 
+const { isHydrating } = useNuxtApp()
+const cardGrid = useTemplateRef<HTMLElement>('cardGrid')
+const hasHydrated = shallowRef(false)
+onMounted(async () => {
+  hasHydrated.value = true
+
+  if (!isHydrating)
+    return
+
+  // 換成瀑布流時部分卡片會重新掛載，直接結束進場動畫，避免已經看得到的卡片閃爍
+  await nextTick()
+  cardGrid.value?.getAnimations({ subtree: true })
+    .filter(animation => 'animationName' in animation && animation.animationName === 'slide-enter')
+    .forEach(animation => animation.finish())
+})
+
 const parts = computed(() => {
   const items = debouncedFilteredDemoItems.value
   if (!items)
     return []
 
-  const columns: typeof items[] = Array.from({ length: cols.value }).fill(null).map(() => [])
+  // 伺服器不知道螢幕寬度，先讓每張卡片自成一欄，由 CSS grid 依斷點排列；掛載後多欄才換成瀑布流
+  const colCount = hasHydrated.value && cols.value > 1 ? cols.value : items.length
+  const columns: typeof items[] = Array.from({ length: colCount }).fill(null).map(() => [])
   items.forEach((item, index) => {
-    const col = index % cols.value
+    const col = index % colCount
     columns[col]!.push(item)
   })
   return columns
@@ -233,33 +251,32 @@ useSchemaOrg([
       />
     </div>
 
-    <ClientOnly>
-      <div
-        v-if="debouncedFilteredDemoItems && parts && debouncedFilteredDemoItems.length"
-        grid="~ cols-1 sm:cols-2 lg:cols-3 2xl:cols-4 gap-4"
-        class="max-w-10xl container mx-auto mt-10 text-zinc-600"
-      >
-        <div v-for="(items, idx) in parts" :key="idx" flex="~ col gap-4">
-          <div v-for="item in items" :key="item.baseName">
-            <DemoItem
-              :base-name="item.baseName"
-              :content="item.content as DemoCollectionItem"
-              :title="item.title"
-              :thumbnail-type="item.thumbnailType"
-              class="slide-enter"
-              :style="{
-                '--enter-stage': idx + 1,
-              }"
-            />
-          </div>
+    <div
+      v-if="debouncedFilteredDemoItems && parts && debouncedFilteredDemoItems.length"
+      ref="cardGrid"
+      grid="~ cols-1 gap-4 2xl:cols-4 lg:cols-3 sm:cols-2"
+      class="max-w-10xl container mx-auto mt-10 text-zinc-600"
+    >
+      <div v-for="(items, idx) in parts" :key="idx" flex="~ col gap-4">
+        <div v-for="item in items" :key="item.baseName">
+          <DemoItem
+            :base-name="item.baseName"
+            :content="item.content as DemoCollectionItem"
+            :title="item.title"
+            :thumbnail-type="item.thumbnailType"
+            class="slide-enter"
+            :style="{
+              '--enter-stage': idx + 1,
+            }"
+          />
         </div>
       </div>
+    </div>
 
-      <NoResults
-        v-else
-        :clear-filters="clearFilters"
-        :description="$t('demosPage.noResultDescription')"
-      />
-    </ClientOnly>
+    <NoResults
+      v-else
+      :clear-filters="clearFilters"
+      :description="$t('demosPage.noResultDescription')"
+    />
   </div>
 </template>
