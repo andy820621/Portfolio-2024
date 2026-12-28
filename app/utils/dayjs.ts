@@ -14,16 +14,6 @@ export function getNowDayjs(time?: number) {
   return dayjs(time).tz()
 }
 
-// 將 getNowDayjs 結果轉換為 JavaScript Date 對象，最後返回其 UTC 字符串表示
-export function getNowDayjsString(time?: number) {
-  return getNowDayjs(time).toDate().toUTCString()
-}
-
-// 將 getNowDayjs 結果轉換為 JavaScript Date 對象，最後返回其毫秒時間戳。
-export function getNowStamp(time?: number) {
-  return getNowDayjs(time).toDate().getTime()
-}
-
 export function getSitemapDateFormat(time?: number) {
   return getNowDayjs(time).format('YYYY-MM-DD')
 }
