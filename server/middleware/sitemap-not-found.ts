@@ -1,5 +1,6 @@
-// 正式站的 sitemap 在建置時就產生成靜態檔，會進到伺服器的 /__sitemap__/* 都是不存在的檔案。
-// @nuxtjs/sitemap 的 zeroRuntime 對這些請求一律回 500，這裡先回 404，避免被當成伺服器錯誤。
+// 正式站的 sitemap 在建置時就產生成靜態檔，正常的 sitemap 請求不會進到伺服器。
+// 其他 /__sitemap__/* 會被 @nuxtjs/sitemap 的 zeroRuntime 回 500，這裡先回 404，避免被當成伺服器錯誤。
+// 只有建置時會用到的 nuxt-content-urls.json 也一併擋掉。
 export default defineEventHandler((event) => {
   if (import.meta.dev || import.meta.prerender)
     return
