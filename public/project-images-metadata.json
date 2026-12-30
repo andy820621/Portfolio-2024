@@ -31,6 +31,14 @@
     "portfolio-2024.webp": {
       "title": "Portfolio 2024",
       "description": "Portfolio 2024"
+    },
+    "zerez-en.webp": {
+      "title": "Zerez En",
+      "description": "Zerez En"
+    },
+    "zerez-zh.webp": {
+      "title": "Zerez Zh",
+      "description": "Zerez Zh"
     }
   },
   "ti-ho-healthcare": {
@@ -197,6 +205,34 @@
     "04.after-login-will-go-to-main-page.webp": {
       "title": "After Login Will Go To Main Page",
       "description": "Finance Tracker/magic Link - After Login Will Go To Main Page"
+    }
+  },
+  "zerez": {
+    "add-expense.webp": {
+      "title": "Add Expense",
+      "description": "Zerez - Add Expense"
+    },
+    "members.webp": {
+      "title": "Members",
+      "description": "Zerez - Members"
+    },
+    "payments.webp": {
+      "title": "Payments",
+      "description": "Zerez - Payments"
+    }
+  },
+  "zerez/en": {
+    "add-expense.webp": {
+      "title": "Add Expense",
+      "description": "Zerez/En - Add Expense"
+    },
+    "members.webp": {
+      "title": "Members",
+      "description": "Zerez/En - Members"
+    },
+    "payments.webp": {
+      "title": "Payments",
+      "description": "Zerez/En - Payments"
     }
   }
 }

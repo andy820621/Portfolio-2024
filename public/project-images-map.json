@@ -7,7 +7,9 @@
     "nuxt-content-mermaid.webp",
     "portfolio-2024-hero.webp",
     "portfolio-2024.webp",
-    "ti-ho-healthcare.webp"
+    "ti-ho-healthcare.webp",
+    "zerez-en.webp",
+    "zerez-zh.webp"
   ],
   "finance-tracker": [
     "overview.webp"
@@ -62,5 +64,15 @@
     "8.product.webp",
     "9.dental-technology.webp",
     "10.contact.webp"
+  ],
+  "zerez": [
+    "add-expense.webp",
+    "members.webp",
+    "payments.webp"
+  ],
+  "zerez/en": [
+    "add-expense.webp",
+    "members.webp",
+    "payments.webp"
   ]
 }
