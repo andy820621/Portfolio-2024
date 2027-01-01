@@ -2,8 +2,6 @@
 import { breakpointsTailwind } from '@vueuse/core'
 import { resolveGalleryAlbumRouteSegment } from '~/utils/galleryCollection'
 
-const LightGallery = defineAsyncComponent(() => import('@/components/LightGallery.vue'))
-
 const route = useRoute()
 const localePath = useLocalePath()
 const encodedRouteSegment = route.params.album as string
@@ -109,10 +107,11 @@ const parts = computed(() => {
 
 const galleryImageUrls = computed(() => images.value.map(image => image.src))
 
-const lightGalleryRef = useTemplateRef<InstanceType<typeof LightGallery>>('lightGalleryRef')
+const lightGalleryRef = useTemplateRef('lightGalleryRef')
 
-function openLightGallery(startIndex: number) {
-  lightGalleryRef.value?.openLightGallery(startIndex)
+function openLightGallery(event: MouseEvent, startIndex: number) {
+  if (lightGalleryRef.value?.openLightGallery(startIndex))
+    event.preventDefault()
 }
 
 function calculateOriginalIndex(colIdx: number, rowIdx: number) {
@@ -210,10 +209,11 @@ useAlbumSchema(album.value, galleryImageUrls.value)
         class="text-zinc-600"
       >
         <div v-for="(items, colIdx) in parts" :key="colIdx" flex="~ col gap-1 lg:gap-[.55rem] sm:gap-2">
-          <div
+          <a
             v-for="(image, rowIdx) in items"
             :key="rowIdx"
             :ref="imageRefs.set"
+            :href="image.src"
             :data-image-src="image.src"
             class="gallery-item translate-y-10 transform cursor-zoom-in opacity-0 transition-all duration-700 ease-out"
             :class="{
@@ -222,7 +222,7 @@ useAlbumSchema(album.value, galleryImageUrls.value)
             :style="{
               transitionDelay: getTransitionDelay(items, image),
             }"
-            @click="openLightGallery(calculateOriginalIndex(colIdx, rowIdx))"
+            @click.exact="openLightGallery($event, calculateOriginalIndex(colIdx, rowIdx))"
           >
             <NuxtImg
               :src="image.src"
@@ -235,7 +235,7 @@ useAlbumSchema(album.value, galleryImageUrls.value)
               class="h-auto w-full object-cover"
               placeholder
             />
-          </div>
+          </a>
         </div>
       </div>
 
