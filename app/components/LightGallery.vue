@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import type { LightGallery, LightGallerySettings } from 'lightgallery'
-import type lgShareType from 'lightgallery/plugins/share'
-import type lgThumbnailType from 'lightgallery/plugins/thumbnail'
-import type lgZoomType from 'lightgallery/plugins/zoom'
+import type { LightGallery } from 'lightgallery'
 
 const { images, title } = defineProps<{
   images: string[]
@@ -11,12 +8,6 @@ const { images, title } = defineProps<{
 
 const lightGalleryContainer = useTemplateRef<HTMLDivElement>('lightGalleryContainer')
 const lightGalleryInstance = shallowRef<LightGallery | null>(null)
-const isLibraryLoaded = ref(false)
-
-let lightGallery: ((el: HTMLElement, options?: LightGallerySettings) => LightGallery) | null = null
-let lgThumbnail: typeof lgThumbnailType | null = null
-let lgZoom: typeof lgZoomType | null = null
-let lgShare: typeof lgShareType | null = null
 
 const lightGalleryDynamicEl = computed(() =>
   images.map(src => ({
@@ -26,33 +17,34 @@ const lightGalleryDynamicEl = computed(() =>
   })),
 )
 
-onMounted(async () => {
-  // Dynamically import lightgallery and plugins
-  const [
-    lgModule,
-    lgThumbnailModule,
-    lgZoomModule,
-    lgShareModule,
-  ] = await Promise.all([
+function loadGallery() {
+  return Promise.all([
     import('lightgallery'),
     import('lightgallery/plugins/thumbnail'),
     import('lightgallery/plugins/zoom'),
     import('lightgallery/plugins/share'),
   ])
+}
 
-  lightGallery = lgModule.default
-  lgThumbnail = lgThumbnailModule.default
-  lgZoom = lgZoomModule.default
-  lgShare = lgShareModule.default
+let modules: Awaited<ReturnType<typeof loadGallery>> | undefined
 
-  isLibraryLoaded.value = true
+onMounted(async () => {
+  try {
+    modules = await loadGallery()
+  }
+  catch (error) {
+    const importFailure = /importing a module script failed|failed to fetch dynamically imported module|error loading dynamically imported module/i
+    if (!(error instanceof TypeError) || !importFailure.test(error.message))
+      throw error
+    console.warn('[LightGallery] 燈箱載入失敗，改用原圖連結', error)
+  }
 })
 
-async function openLightGallery(startIndex: number) {
-  // Ensure library is loaded
-  if (!isLibraryLoaded.value || !lightGalleryContainer.value || !lightGallery || !lgThumbnail || !lgZoom || !lgShare)
-    return
+function openLightGallery(startIndex: number) {
+  if (!modules || !lightGalleryContainer.value)
+    return false
 
+  const [{ default: lightGallery }, { default: lgThumbnail }, { default: lgZoom }, { default: lgShare }] = modules
   lightGalleryInstance.value = lightGallery(lightGalleryContainer.value, {
     dynamic: true,
     dynamicEl: lightGalleryDynamicEl.value,
@@ -65,6 +57,7 @@ async function openLightGallery(startIndex: number) {
   })
 
   lightGalleryInstance.value.openGallery(startIndex)
+  return true
 }
 
 onUnmounted(() => {
