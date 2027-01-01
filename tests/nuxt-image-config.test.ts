@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import ipxProvider from '@nuxt/image/runtime/providers/ipx'
 import { loadNuxtConfig } from '@nuxt/kit'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import staticProvider from '../app/providers/static'
@@ -7,6 +8,7 @@ const projectRoot = fileURLToPath(new URL('..', import.meta.url))
 
 afterEach(() => {
   vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
 })
 
 async function loadConfigWithEnv(env: Record<string, string>) {
@@ -19,6 +21,20 @@ async function loadConfigWithEnv(env: Record<string, string>) {
 }
 
 describe('nuxt image config', () => {
+  it('preserves literal ampersands in IPX filenames across Nitro prerendering', async () => {
+    vi.stubGlobal('defineNitroPlugin', (plugin: unknown) => plugin)
+    const { normalizeIpxPrerenderHeader } = await import('../server/plugins/ipx-prerender')
+    const src = '/gallery-images/Blossoms & Kids/Yasukuni Shrine_4.webp'
+    const { url } = ipxProvider().getImage(src, { modifiers: { width: 338 }, baseURL: '/_ipx' }, {} as never)
+    const other = encodeURIComponent('/posts/a%26b/')
+    const header = normalizeIpxPrerenderHeader(`${other}, ${encodeURIComponent(url)}`)
+    const [unchanged, image] = header.split(', ')
+
+    expect(unchanged).toBe(other)
+    const request = encodeURI(decodeURI(decodeURIComponent(image!)))
+    expect(decodeURIComponent(request)).toBe(`/_ipx/w_338${src}`)
+  })
+
   it('avoids runtime-only image transforms during Netlify prerender', async () => {
     const config = await loadConfigWithEnv({
       NODE_ENV: 'production',
