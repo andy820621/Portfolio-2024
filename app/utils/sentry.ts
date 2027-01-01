@@ -15,6 +15,7 @@ interface SentryRuntimeConfigInput extends SentryEnvironmentInput, SentryRelease
 }
 
 interface SentryServerRuntimeConfigInput extends SentryReleaseInput {
+  isNetlifyDev?: boolean
   nodeEnv?: string
   sentryDsn?: string
   sentryEnvironment?: string
@@ -140,8 +141,8 @@ export function resolveSentryEnvironment({ context, nodeEnv }: SentryEnvironment
   return context || nodeEnv || 'development'
 }
 
-export function isSentryServerEnabled({ nodeEnv, sentryDsn }: Pick<SentryServerRuntimeConfigInput, 'nodeEnv' | 'sentryDsn'>) {
-  return nodeEnv === 'production'
+export function isSentryServerEnabled({ isNetlifyDev, nodeEnv, sentryDsn }: SentryServerRuntimeConfigInput) {
+  return !isNetlifyDev && nodeEnv === 'production'
     && typeof sentryDsn === 'string'
     && sentryDsn.length > 0
 }

@@ -76,6 +76,7 @@ function isHeadingActive(id: string): boolean {
               <!-- 主項目標題 -->
               <NuxtLink
                 :to="{ path: route.path, hash: `#${link.id}` }"
+                no-prefetch
                 class="toc-link block text-xs hover:underline"
                 :class="{ 'text-active': isHeadingActive(link.id) }"
                 role="link"
@@ -98,6 +99,7 @@ function isHeadingActive(id: string): boolean {
                 >
                   <NuxtLink
                     :to="{ path: route.path, hash: `#${sublink.id}` }"
+                    no-prefetch
                     class="toc-link block text-xs hover:underline"
                     :class="{ 'text-active': isHeadingActive(sublink.id) }"
                     role="link"
