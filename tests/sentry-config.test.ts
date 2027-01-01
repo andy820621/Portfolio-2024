@@ -73,6 +73,14 @@ describe('sentry runtime config helpers', () => {
     }).sentryEnabled).toBe(false)
   })
 
+  it('does not send local Netlify function errors to production even with a production build and DSN', () => {
+    expect(buildSentryServerRuntimeConfig({
+      nodeEnv: 'production',
+      sentryDsn: 'https://public@example.ingest.sentry.io/1',
+      isNetlifyDev: true,
+    }).sentryEnabled).toBe(false)
+  })
+
   it('only enables source map uploads for Netlify production builds with full Sentry credentials', () => {
     expect(isSentrySourceMapUploadEnabled({
       context: 'production',

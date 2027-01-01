@@ -3,6 +3,7 @@ import * as Sentry from '@sentry/nuxt'
 import { buildSentryServerRuntimeConfig, createSentryInitOptions } from './app/utils/sentry'
 
 const runtimeConfig = buildSentryServerRuntimeConfig({
+  isNetlifyDev: process.env.NETLIFY_DEV === 'true',
   nodeEnv: process.env.NODE_ENV,
   sentryDsn: process.env.NUXT_PUBLIC_SENTRY_DSN,
   sentryEnvironment: process.env.SENTRY_ENVIRONMENT,

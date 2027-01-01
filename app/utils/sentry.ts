@@ -15,6 +15,7 @@ interface SentryRuntimeConfigInput extends SentryEnvironmentInput, SentryRelease
 }
 
 interface SentryServerRuntimeConfigInput extends SentryReleaseInput {
+  isNetlifyDev?: boolean
   nodeEnv?: string
   sentryDsn?: string
   sentryEnvironment?: string
@@ -163,7 +164,7 @@ export function buildSentryRuntimePublicConfig(input: SentryRuntimeConfigInput) 
 export function buildSentryServerRuntimeConfig(input: SentryServerRuntimeConfigInput) {
   return {
     sentryDsn: input.sentryDsn,
-    sentryEnabled: isSentryServerEnabled(input),
+    sentryEnabled: !input.isNetlifyDev && isSentryServerEnabled(input),
     sentryEnvironment: input.sentryEnvironment || input.nodeEnv || 'development',
     sentryRelease: resolveSentryRelease(input),
   }

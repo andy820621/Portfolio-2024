@@ -21,13 +21,14 @@
   - `NODE_ENV=production`
   - `CONTEXT=production`
   - `NUXT_PUBLIC_SENTRY_DSN` 存在
-- `server runtime` 只看：
+- `server runtime` 需同時符合以下條件：
   - `NODE_ENV=production`
   - `NUXT_PUBLIC_SENTRY_DSN` 存在
+  - `NETLIFY_DEV` 不為 `true`，避免本機模擬的 Functions 將錯誤送到正式環境。
 - 這代表：
   - Netlify deploy preview 不會送事件，前提是 `NUXT_PUBLIC_SENTRY_DSN` 只設在 production scope
   - 本地 dev 不會送事件
-  - 若要本地模擬完整的 Netlify production 行為，需手動提供上述 env，並帶 `CONTEXT=production`
+  - 使用 `netlify dev` 或 `netlify functions:serve` 時，即使執行 production build，server 也不送事件。
 
 ## Source Maps
 
