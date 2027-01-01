@@ -141,8 +141,8 @@ export function resolveSentryEnvironment({ context, nodeEnv }: SentryEnvironment
   return context || nodeEnv || 'development'
 }
 
-export function isSentryServerEnabled({ nodeEnv, sentryDsn }: Pick<SentryServerRuntimeConfigInput, 'nodeEnv' | 'sentryDsn'>) {
-  return nodeEnv === 'production'
+export function isSentryServerEnabled({ isNetlifyDev, nodeEnv, sentryDsn }: SentryServerRuntimeConfigInput) {
+  return !isNetlifyDev && nodeEnv === 'production'
     && typeof sentryDsn === 'string'
     && sentryDsn.length > 0
 }
@@ -164,7 +164,7 @@ export function buildSentryRuntimePublicConfig(input: SentryRuntimeConfigInput) 
 export function buildSentryServerRuntimeConfig(input: SentryServerRuntimeConfigInput) {
   return {
     sentryDsn: input.sentryDsn,
-    sentryEnabled: !input.isNetlifyDev && isSentryServerEnabled(input),
+    sentryEnabled: isSentryServerEnabled(input),
     sentryEnvironment: input.sentryEnvironment || input.nodeEnv || 'development',
     sentryRelease: resolveSentryRelease(input),
   }
