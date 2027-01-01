@@ -10,7 +10,7 @@ const localePath = useLocalePath()
 </script>
 
 <template>
-  <ul class="break-words" mt4 py2 grid="~ cols-1 sm:cols-2 gap-4">
+  <ul class="break-words" mt4 py2 grid="~ cols-1 gap-4 sm:cols-2">
     <li>
       <div
         v-if="prev && prev.path"

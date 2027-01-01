@@ -53,7 +53,7 @@ function trackDemoOutboundClick(href: string) {
     relative block of-hidden bg-base
     border="~ base rounded-lg"
     transition="all duration-500"
-    hover="shadow-xl z-10 scale-102"
+    hover="z-10 scale-102 shadow-xl"
   >
     <div class="imageBox relative" role="img" :aria-label="title || baseName">
       <video
@@ -84,14 +84,14 @@ function trackDemoOutboundClick(href: string) {
             external
             target="_blank"
             text-white transition="all duration-500"
-            hover="text-[var(--clr-primary-green)] scale-110 duration-500"
+            hover="scale-110 text-[var(--clr-primary-green)] duration-500"
             flex="~ items-center"
             :aria-label="`Visit ${name} for ${title || baseName}`"
             :title="`Visit ${name} for ${title || baseName}`"
             :data-link-type="linkType"
             @click="trackDemoOutboundClick(href)"
           >
-            <div h-6 w-6 flex="~ items-center justify-center" aria-hidden="true">
+            <div h-6 w-6 flex="~ justify-center items-center" aria-hidden="true">
               <Icon :name="icon" />
             </div>
             <span text-lg>{{ name }}</span>

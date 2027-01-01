@@ -39,11 +39,11 @@ const selectionSummary = computed(() => {
 
         <transition
           enter-active-class="transition duration-150 ease-out"
-          enter-from-class="opacity-0 translate-y-1"
-          enter-to-class="opacity-100 translate-y-0"
+          enter-from-class="translate-y-1 opacity-0"
+          enter-to-class="translate-y-0 opacity-100"
           leave-active-class="transition duration-100 ease-in"
-          leave-from-class="opacity-100 translate-y-0"
-          leave-to-class="opacity-0 translate-y-1"
+          leave-from-class="translate-y-0 opacity-100"
+          leave-to-class="translate-y-1 opacity-0"
         >
           <HeadlessListboxOptions
             class="focus-visible:ring-primary/50 absolute left-0 right-0 z-[80] mt-2 w-full overflow-hidden border border-base/24 rounded-xl bg-base shadow-2xl focus-visible:outline-none focus:outline-none focus-visible:ring-1"

@@ -15,7 +15,7 @@ async function handleLocaleChange(newLocale: Locale) {
     <div class="relative mt-1">
       <HeadlessListboxButton
         border="~ base"
-        flex="~ items-center gap-1"
+        flex="~ gap-1 items-center"
         class="rounded-full px-[.3rem] py-[0.2rem] text-sm"
       >
         <Icon name="material-symbols-light:language" />
@@ -26,11 +26,11 @@ async function handleLocaleChange(newLocale: Locale) {
       </HeadlessListboxButton>
       <Transition
         enter-active-class="transition duration-100 ease-out"
-        enter-from-class="transform scale-95 opacity-0"
-        enter-to-class="transform scale-100 opacity-100"
+        enter-from-class="scale-95 transform opacity-0"
+        enter-to-class="scale-100 transform opacity-100"
         leave-active-class="transition duration-75 ease-out"
-        leave-from-class="transform scale-100 opacity-100"
-        leave-to-class="transform scale-95 opacity-0"
+        leave-from-class="scale-100 transform opacity-100"
+        leave-to-class="scale-95 transform opacity-0"
       >
         <HeadlessListboxOptions
           border="~ base"
@@ -38,7 +38,7 @@ async function handleLocaleChange(newLocale: Locale) {
         >
           <HeadlessListboxOption v-for="loc in locales" :key="loc.code" v-slot="{ active, selected }" :value="loc.code">
             <li
-              flex="~ justify-end items-center gap-1"
+              flex="~ gap-1 justify-end items-center"
               text="sm base"
               class="relative select-none px-[.4rem] py-[.3rem]"
               :class="[active && 'bg-primary']"
